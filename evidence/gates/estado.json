@@ -1,0 +1,304 @@
+{
+  "target": "GO_PUBLIC_RESEARCH_PLATFORM",
+  "status": "NOT_GO",
+  "tasks": [
+    {
+      "id": "A01",
+      "status": "BLOCKED",
+      "evidence": null,
+      "blocker": "12 Drive files listed; 11 SHA-256 match, PPTX now 170784 vs archived 168087 bytes; rights review pending."
+    },
+    {
+      "id": "A02",
+      "status": "PASS",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48247669211",
+      "blocker": null
+    },
+    {
+      "id": "A03",
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249010294",
+      "blocker": "12 archive files, CRC, 254 internal hashes verified; independent secret/license review pending"
+    },
+    {
+      "id": "A04",
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249010294",
+      "blocker": "Policy and schema hashes verified; prerequisite A03 pending"
+    },
+    {
+      "id": "A05",
+      "status": "DOING",
+      "evidence": null,
+      "blocker": "Code branch and empty data branch created; layout/rules and README integration pending"
+    },
+    {
+      "id": "M01",
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249010294",
+      "blocker": "Python 3.13.5 installed on standard Ubuntu 24.04; transitive lock and CPU parity pending"
+    },
+    {
+      "id": "M02",
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249302339",
+      "blocker": "20,985 rows and repeat exact on runner; explicit 17 count and smoke_A comparison pending"
+    },
+    {
+      "id": "M03",
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249302339",
+      "blocker": "4,200 replay verified; independent 6,300-row audit pending"
+    },
+    {
+      "id": "M04",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "M05",
+      "status": "DOING",
+      "evidence": null,
+      "blocker": "Contract primitives only"
+    },
+    {
+      "id": "M06",
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249302339",
+      "blocker": "120/701/1100 prefix tests verified; restart/gap/cooldown tests pending"
+    },
+    {
+      "id": "M07",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "D01",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "D02",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "D03",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "D04",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "D05",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "D06",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "D07",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "D08",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "D09",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "D10",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "B01",
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249010294",
+      "blocker": "7 draft schemas and Python validator, TS generation/runtime integration pending"
+    },
+    {
+      "id": "B02",
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249010294",
+      "blocker": "Issue transaction primitive; sharding/recovery integration pending; 7 foundation tests passed"
+    },
+    {
+      "id": "B03",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "B04",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "B05",
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249302339",
+      "blocker": "Label revision and basic paired metrics implemented, 10 tests passed; exact episodes/score, coverage and further tests pending"
+    },
+    {
+      "id": "B06",
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249302339",
+      "blocker": "Label revision and basic paired metrics implemented, 10 tests passed; exact episodes/score, coverage and further tests pending"
+    },
+    {
+      "id": "B07",
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249302339",
+      "blocker": "Label revision and basic paired metrics implemented, 10 tests passed; exact episodes/score, coverage and further tests pending"
+    },
+    {
+      "id": "B08",
+      "status": "DOING",
+      "evidence": null,
+      "blocker": "NOT_REGISTERED config only"
+    },
+    {
+      "id": "B09",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "F01",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "F02",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "F03",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "F04",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "F05",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "F06",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "O01",
+      "status": "DOING",
+      "evidence": null,
+      "blocker": "Initial CI, full security and lock pending"
+    },
+    {
+      "id": "O02",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "O03",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "O04",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "O05",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "Q01",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "Q02",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "Q03",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "Q04",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "Q05",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "Q06",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    }
+  ],
+  "gates": {
+    "G0": "PENDING",
+    "G1": "PENDING",
+    "G2": "PENDING",
+    "G3": "PENDING",
+    "G4": "PENDING",
+    "G5": "PENDING",
+    "G6": "PENDING",
+    "G7": "PENDING"
+  }
+}

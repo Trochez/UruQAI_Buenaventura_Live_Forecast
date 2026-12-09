@@ -1,0 +1,2 @@
+# Rights and provenance
+Original V8.8 documents retain their rights. Migration verified bytes, not redistribution rights. Public display and persistence of external source raw bytes require provider-specific terms and a documented permission review; the platform must not publish data without this. No new licensing of third-party artifacts, no C/D, secrets or institutional identity. Rights approval is pending; do not mark G0 or G2 PASS on this document alone.

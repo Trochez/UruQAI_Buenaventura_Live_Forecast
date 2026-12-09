@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UruQAI evaluation V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "cohort_id",
+    "source",
+    "as_of",
+    "metric_version",
+    "horizon",
+    "model",
+    "n_eligible",
+    "n_evaluated",
+    "n_positive",
+    "n_episodes",
+    "tp",
+    "fp",
+    "tn",
+    "fn",
+    "precision",
+    "recall_issue",
+    "recall_episode",
+    "AP",
+    "Brier",
+    "score",
+    "false_groups",
+    "false_duration",
+    "coverage",
+    "CI",
+    "status",
+    "warmup"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "cohort_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "metric_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "horizon": {
+      "enum": [
+        24,
+        48,
+        72
+      ]
+    },
+    "model": {
+      "enum": [
+        "hybrid",
+        "classical",
+        "lightgbm",
+        "lightgbm_pca",
+        "ablation"
+      ]
+    },
+    "n_eligible": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "n_evaluated": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "n_positive": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "n_episodes": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "tp": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fp": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "tn": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fn": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "precision": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "recall_issue": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "recall_episode": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "AP": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "Brier": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "score": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "false_groups": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "false_duration": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "coverage": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "CI": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "warmup": {
+      "type": "boolean"
+    }
+  }
+}

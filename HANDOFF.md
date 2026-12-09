@@ -1,0 +1,2 @@
+# Implementation handoff
+Target GO_PUBLIC_RESEARCH_PLATFORM. Initial GitHub branch implementation/live-forecast-v1. No prospective emission; no model re-training. First increment: archive verification, frozen environment pins, contract and append-only issue transaction primitives, unit tests, CI parity. All PASS require run evidence and original task criteria. Live source contracts, data writer, labels, dashboard, Pages, source rights and real E2E remain. Use evidence/gates/estado.json to track acceptance, never infer PASS from file existence.
