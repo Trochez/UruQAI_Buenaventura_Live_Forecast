@@ -21,6 +21,12 @@ jobs:
       - run: python -m backend.inspect_calendar
       - run: python -m backend.source_parity
       - run: python -m pytest -q
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: data
+          path: .audit-data
+          persist-credentials: false
+      - run: python -m backend.capture --verify-only --data-dir .audit-data
   parity:
     runs-on: ubuntu-24.04
     env:
