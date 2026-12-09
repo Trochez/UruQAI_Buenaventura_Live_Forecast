@@ -2,6 +2,7 @@
 from datetime import timedelta
 from .contracts import finite_number, HORIZONS, MODELS, utc
 from .labels import validate_label
+from .schema import validate
 
 def average_precision(scores, outcomes):
     positives=sum(outcomes)
@@ -93,5 +94,23 @@ def evaluate_common(envelopes,labels,source,as_of,cohort_id,warmup):
         for model in MODELS:
             pairs=[(t,*v[model]) for (t,k),v in paired.items() if k==h]
             m=episode_metrics(pairs)
-            out.append(dict(horizon=h,model=model,source=source,cohort_id=cohort_id,as_of=as_of,warmup=warmup,n_eligible=len(eligible),coverage=len(pairs)/len(eligible) if eligible else None,status="DESCRIPTIVE" if m["n_episodes"]>=10 and eligible and len(pairs)/len(eligible)>=.95 else "DESCRIPTIVE_INSUFFICIENT",**m))
+            reasons={k:("no evaluated pairs" if not pairs else "undefined denominator or missing score component") for k,v in m.items() if v is None}
+            if not eligible:reasons["coverage"]="no eligible issues"
+            reasons["CI"]="not a confirmatory analysis"
+            out.append(validate("evaluation",dict(schema_version=1,metric_version="v88-descriptive-1",horizon=h,model=model,source=source,cohort_id=cohort_id,as_of=as_of,warmup=warmup,n_eligible=len(eligible),coverage=len(pairs)/len(eligible) if eligible else None,status="DESCRIPTIVE" if m["n_episodes"]>=10 and eligible and len(pairs)/len(eligible)>=.95 else "DESCRIPTIVE_INSUFFICIENT",CI=None,undefined_reasons=reasons,**m)))
+    return out
+
+def aggregate_horizons(rows):
+    """Unweighted macro only over all three defined horizons; pooled confusion counts."""
+    out=[]
+    for model in MODELS:
+        r=[x for x in rows if x["model"]==model]
+        if len(r)!=3 or {x["horizon"] for x in r}!=set(HORIZONS):
+            raise ValueError("three distinct horizons required")
+        if len({(x["source"],x["as_of"],x["cohort_id"],x["warmup"]) for x in r})!=1:
+            raise ValueError("mixed evaluation cohort")
+        macro={k:sum(x[k] for x in r)/3 if all(x[k] is not None for x in r) else None for k in ("precision","recall_issue","recall_episode","AP","Brier","score","coverage","false_duration","false_groups_30d")}
+        counts={k:sum(x[k] for x in r) for k in ("tp","fp","tn","fn","n_evaluated","n_positive")}
+        tp,fp,fn=counts["tp"],counts["fp"],counts["fn"]
+        out.append(dict(model=model,macro=macro,micro={**counts,"precision":tp/(tp+fp) if tp+fp else None,"recall_issue":tp/(tp+fn) if tp+fn else None},status="DESCRIPTIVE_INSUFFICIENT" if any(x["status"]!="DESCRIPTIVE" for x in r) else "DESCRIPTIVE"))
     return out

@@ -30,7 +30,10 @@
     "coverage",
     "CI",
     "status",
-    "warmup"
+    "warmup",
+    "episode_hits",
+    "false_groups_30d",
+    "undefined_reasons"
   ],
   "properties": {
     "schema_version": {
@@ -228,6 +231,27 @@
     },
     "warmup": {
       "type": "boolean"
+    },
+    "episode_hits": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "false_groups_30d": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "undefined_reasons": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
     }
   }
 }
