@@ -8,5 +8,7 @@
   "python": "3.13.5",
   "torch": "2.10.0",
   "historical_rows": 20985,
-  "model_count": 17
+  "model_count": 17,
+  "policy_sha256": "c631ee3b06908ae4e57bc7c6854eca9c2cb4a56c8762653cc67c6eba992fee5b",
+  "input_schema_sha256": "c5142aa7f2b5d7ccfccc6462bce308027fc37e2359e1343c567c4ffa8ae7c55b"
 }

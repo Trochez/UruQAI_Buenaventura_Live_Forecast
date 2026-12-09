@@ -4,9 +4,9 @@
   "tasks": [
     {
       "id": "A01",
-      "status": "DOING",
+      "status": "BLOCKED",
       "evidence": null,
-      "blocker": "Rights and Drive inventory review pending"
+      "blocker": "12 Drive files listed; 11 SHA-256 match, PPTX now 170784 vs archived 168087 bytes; rights review pending."
     },
     {
       "id": "A02",
@@ -17,14 +17,14 @@
     {
       "id": "A03",
       "status": "DOING",
-      "evidence": null,
-      "blocker": "Audit CI pending; rights review pending"
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249010294",
+      "blocker": "12 archive files, CRC, 254 internal hashes verified; independent secret/license review pending"
     },
     {
       "id": "A04",
       "status": "DOING",
-      "evidence": null,
-      "blocker": "Manifest and ADR initialized; policy hash pending"
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249010294",
+      "blocker": "Policy and schema hashes verified; prerequisite A03 pending"
     },
     {
       "id": "A05",
@@ -35,20 +35,20 @@
     {
       "id": "M01",
       "status": "DOING",
-      "evidence": null,
-      "blocker": "Direct dependencies pinned; transitive lock and CI pending"
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249010294",
+      "blocker": "Python 3.13.5 installed on standard Ubuntu 24.04; transitive lock and CPU parity pending"
     },
     {
       "id": "M02",
       "status": "DOING",
-      "evidence": null,
-      "blocker": "Original inference CI pending"
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249010294",
+      "blocker": "Parity job running; not yet certified"
     },
     {
       "id": "M03",
       "status": "DOING",
-      "evidence": null,
-      "blocker": "Original verification CI pending; academic audit pending"
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249010294",
+      "blocker": "Parity job running; not yet certified"
     },
     {
       "id": "M04",
@@ -137,14 +137,14 @@
     {
       "id": "B01",
       "status": "DOING",
-      "evidence": null,
-      "blocker": "Python primitives only; schemas and TS pending"
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249010294",
+      "blocker": "Python primitives only; schemas and TS pending; 7 foundation tests passed"
     },
     {
       "id": "B02",
       "status": "DOING",
-      "evidence": null,
-      "blocker": "Issue transaction primitive; sharding/recovery integration pending"
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249010294",
+      "blocker": "Issue transaction primitive; sharding/recovery integration pending; 7 foundation tests passed"
     },
     {
       "id": "B03",
