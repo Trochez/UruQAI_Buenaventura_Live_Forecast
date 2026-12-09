@@ -123,9 +123,9 @@
     },
     {
       "id": "D07",
-      "status": "DOING",
-      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48259854524",
-      "blocker": "ERA5-Land parser implemented; target equivalence, access and receipt writer pending"
+      "status": "BLOCKED",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48261668237",
+      "blocker": "Official ARCO HTTP 401; free CDS_API_KEY not configured. Exact candidate grid/window parity still required."
     },
     {
       "id": "D08",
@@ -232,8 +232,8 @@
     {
       "id": "F06",
       "status": "DOING",
-      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48260858496",
-      "blocker": "Playwright 360/1440 passed; keyboard/stale/nonempty cases pending"
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48261369445",
+      "blocker": "Locked CI desktop/mobile browser tests pass; actual forecast, stale and deployed HTTPS acceptance pending."
     },
     {
       "id": "O01",
@@ -249,15 +249,15 @@
     },
     {
       "id": "O03",
-      "status": "TODO",
+      "status": "DOING",
       "evidence": null,
-      "blocker": null
+      "blocker": "Daily metrics writer and explicit reusable deploy implemented; acceptance pending real labels and enabled Pages."
     },
     {
       "id": "O04",
-      "status": "DOING",
-      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48260858496",
-      "blocker": "Pages workflow implemented; public HTTPS test pending"
+      "status": "BLOCKED",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48261737171",
+      "blocker": "Pages build passed; deployment API 404, owner must enable Settings > Pages > GitHub Actions."
     },
     {
       "id": "O05",
