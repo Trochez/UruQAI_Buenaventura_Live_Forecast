@@ -92,13 +92,15 @@ def persist(root,source,result,issues,workflow):
     series,raw,meta=result
     sha=hashlib.sha256(raw).hexdigest();available=meta["fetched_at"];count=0
     for t,h,prior in issues:
-        revision=digest([series["version"],series["snapshot_id"],sha,t,h])
+        end=utc(t)+timedelta(hours=h)
+        window=[x for x in series["series"] if utc(t)<=utc(x["start"])<end]
+        revision=digest([series["source"],series["version"],series["snapshot_id"],t,h,window])
         # The receipt links actual retrieval and canonical point data to the exact issue.
         rec={"source":source,"issue_time":t,"horizon":h,"payload_sha256":sha,"bytes":len(raw),"grid":list(series["grid"]),"version":series["version"],"snapshot_id":series["snapshot_id"],"retrieval":meta,"workflow_url":workflow,"provider_publication_time":None,"certification":"proxy"}
         rid=digest(rec);shard=Path(t[:4])/t[5:7]
         receipt_path=Path("label_receipts")/shard/(rid+".json")
         rec["payload_path"]=str(Path("label_raw")/shard/(sha+".json"))
-        row=label_from_series(t,h,series,available,workflow+"#label-receipt-"+rid,sha,label_id(prior) if prior else None)
+        row=label_from_series(t,h,series,available,"https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/blob/data/"+str(receipt_path),sha,label_id(prior) if prior else None)
         # Per-interval identity uses the retrieved payload hash; unchanged payloads do not add revisions.
         row["source_revision"]=revision
         if row["quality_status"]!="valid":continue
