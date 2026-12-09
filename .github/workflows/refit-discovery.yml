@@ -24,14 +24,8 @@ jobs:
           import zipfile,ast
           verified_release()
           with zipfile.ZipFile(ROOT/CONFIG['archive']) as z:
-              for name in z.namelist():
-                  if not name.endswith('.py'):continue
-                  raw=z.read(name).decode('utf-8')
-                  try: tree=ast.parse(raw)
-                  except SyntaxError:continue
-                  print('SOURCE',name,len(raw),'FUNCTIONS',[(n.name,n.lineno) for n in ast.walk(tree) if isinstance(n,(ast.FunctionDef,ast.ClassDef))])
-                  if name.startswith('release/') and (name.endswith('/inference.py') or name.endswith('/core.py')):
-                      for n in tree.body:
-                          if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and any(k in n.name.lower() for k in ('fit','train','feature','design','predict','transform','quantum','hybrid','build','matrix')):
-                              print('SOURCE_FUNCTION',name,n.name,ast.get_source_segment(raw,n)[:10000])
+              for name in ('release/build.py','release/frozen.py','release/inference.py','release/input_schema.json','release/policy.json'):
+                  print('BEGIN_ORIGINAL',name)
+                  print(z.read(name).decode('utf-8'))
+                  print('END_ORIGINAL',name)
           PY
