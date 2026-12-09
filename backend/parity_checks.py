@@ -10,7 +10,7 @@ import zipfile
 import stat
 import pandas as pd
 from .archive import ORIGINALS, audit, verified_release, safe_name
-from .inference import compare_predictions, run_frozen
+from .inference import compare_predictions, replay_archived_a, validate_inputs
 
 def main():
     audit()
@@ -29,11 +29,22 @@ def main():
         for x in (base,e,g):
             x["issue_time"]=pd.to_datetime(x.issue_time,utc=True,format="mixed").dt.strftime("%Y-%m-%dT%H:%M:%SZ")
         smoke["issue_time"]=pd.to_datetime(smoke.issue_time,utc=True,format="mixed").dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+        for name,frame in (("ecmwf",e),("gefs",g)):
+            assert frame["publication_verified"].eq(False).all()
+            print("HISTORICAL_UNVERIFIED",name,len(frame),flush=True)
+        try:
+            validate_inputs(base,e,g,schema)
+        except ValueError as exc:
+            assert "unverified source" in str(exc)
+            print("PROSPECTIVE_REJECTS_ARCHIVED_A",str(exc),flush=True)
+        else:
+            raise AssertionError("prospective input contract accepted archived A")
         for n in (112,712,1399):
             a=base.head(n)
             t=set(a.issue_time)
             start=time.monotonic()
-            result=run_frozen(a,e[e.issue_time.isin(t)],g[g.issue_time.isin(t)])
+            result=replay_archived_a(n)
+            assert result.attrs["origin"]=="historical_replay_A"
             elapsed=time.monotonic()-start
             comparison=compare_predictions(result,smoke[smoke.issue_time.isin(t)])
             print("PARITY_BENCHMARK",json.dumps({"issues":n,"seconds":elapsed,"peak_child_rss_kb":resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,**comparison}),flush=True)

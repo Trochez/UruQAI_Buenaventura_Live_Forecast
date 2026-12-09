@@ -22,9 +22,7 @@ def inventory():
         for n in ("inference.py","core.py","experiment.py","frozen.py","evaluate.py"):
             tree=ast.parse(z.read("release/"+n))
             print("FUNCTIONS",n,[x.name for x in tree.body if isinstance(x,(ast.FunctionDef,ast.ClassDef))])
-            if n=="inference.py":
-                func=next(x for x in tree.body if isinstance(x,ast.FunctionDef) and x.name=="read_inputs")
-                print("ORIGINAL_READ_INPUTS",ast.unparse(func))
+
     path=ORIGINALS/"Fuentes_Meteorologicas_A_y_Adquisicion.zip"
     def walk(z,prefix="",depth=0):
         if depth>3: return
