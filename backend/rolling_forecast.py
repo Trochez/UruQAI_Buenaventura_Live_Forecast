@@ -95,6 +95,9 @@ def frozen_preview(now,root=None):
             if getattr(err,"code",None) in (401,402,403,429,503):break
     slots=sorted(past)+[issue]
     prefix=[past[i] for i in sorted(past)]+[current]
+    from .model_lifecycle import variant_plan,FROZEN
+    state,versions=variant_plan(root,iso(now)) if root is not None else ({"active":FROZEN,"challenger":None},{})
+    variants={}
     with tempfile.TemporaryDirectory(prefix="uruqai-preview-") as tmp:
         root_tmp=Path(tmp);verified_release(root_tmp/"archive");release=root_tmp/"archive/release"
         schema=json.loads((release/"input_schema.json").read_text())
@@ -104,11 +107,21 @@ def frozen_preview(now,root=None):
         pred=_invoke_verified_release(root_tmp,release,checked)
         selected=pred[pd.to_datetime(pred.issue_time,utc=True,format="mixed")==t]
         rows=[{"model":v.model,"horizon":int(v.horizon),"p":finite_number(float(v.p),0,1),"alert":bool(v.alert),"warmup":bool(v.warmup),"valid_end":iso(t+int(v.horizon)*HOUR)} for v in selected.itertuples()]
+        for version,item in versions.items():
+            # Only verified artifacts produced by the repository's own refit worker.
+            # Replace the model file in this temporary extraction, never in the archive.
+            (release/"models.joblib").write_bytes(item["artifact"].read_bytes())
+            vp=_invoke_verified_release(root_tmp,release,checked)
+            vs=vp[pd.to_datetime(vp.issue_time,utc=True,format="mixed")==t]
+            vr=[{"model":v.model,"horizon":int(v.horizon),"p":finite_number(float(v.p),0,1),"alert":bool(v.alert),"warmup":bool(v.warmup),"valid_end":iso(t+int(v.horizon)*HOUR)} for v in vs.itertuples()]
+            from .model_lifecycle import validate_variant
+            variants[version]={"version":version,"ready_at":item["ready_at"],"report_id":item["report_id"],"rows":validate_variant(vr,issue)}
+
     if len(rows)!=15 or {(v["model"],v["horizon"]) for v in rows}!={(m,h) for m in MODELS for h in HORIZONS} or any(v["warmup"]!=(len(past)<112) for v in rows):raise ValueError("preview incomplete")
     if datetime.now(timezone.utc)>=t:raise ValueError("preview issue no longer future")
     amounts=[{"horizon":e["horizon"],"valid_end":iso(t+e["horizon"]*HOUR),"ecmwf_mm":e["rain_sum"],"gefs_mean_mm":g["gefs_mean_mm"]} for e,g in zip(current[1],current[2],strict=True)]
     context={"status":"COMPLETE" if all(i in past for i in seed) else "INCOMPLETE","requested_hours":96,"input_issues":len(past),"used_input_issues":len(past),"input_issue_times":slots,"start":slots[0],"end":issue,"source":"accumulated previously retrieved ECMWF/GEFS runs plus recent missing slots","publication_verified":False,"warmup_required_issues":112}
-    return {"status":"EXPERIMENTAL_UNQUALIFIED","issue_time":issue,"ecmwf_run":current[3],"gefs_run":current[2][0]["gefs_run"],"release_sha256":CONFIG["archive_sha256"],"rows":rows,"training":"frozen original weights; no rolling refit","publication_verified":False,"context":context},amounts,raws
+    return {"status":"EXPERIMENTAL_UNQUALIFIED","issue_time":issue,"ecmwf_run":current[3],"gefs_run":current[2][0]["gefs_run"],"release_sha256":CONFIG["archive_sha256"],"rows":rows,"variants":variants,"published_version":state["active"],"training":"original architecture; versioned candidates only","publication_verified":False,"context":context},amounts,raws
 
 def observation_context(now,raws):
     clock=now.replace(minute=0,second=0,microsecond=0)
@@ -136,6 +149,9 @@ def run(root,now,workflow,persist=True):
     root=Path(root)
     if not re.fullmatch(r"https://github\.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/[0-9]+",workflow):raise ValueError("workflow")
     preview,amounts,raws=frozen_preview(now,root)
+    variants=preview.pop("variants",{})
+    from .model_lifecycle import FROZEN
+    active=preview.pop("published_version",FROZEN)
     observations=observation_context(now,raws)
     recorded=datetime.now(timezone.utc)
     start=utc(preview["issue_time"])
@@ -148,7 +164,7 @@ def run(root,now,workflow,persist=True):
         path=Path(meta.get("path",str(Path("rolling_raw")/shard/(sha+".json"))))
         receipts.append({**meta,"name":name,"path":str(path)})
         if persist:atomic_append(root/path,raw)
-    out={"schema_version":2,"origin":"EXPERIMENTAL_ROLLING_FORECAST","recorded_at":iso(recorded),"valid_start":iso(start),"amounts":amounts,"observations":observations,"frozen_preview":preview,"receipt_refs":receipts,"workflow_url":workflow,"code_sha":os.environ.get("GITHUB_SHA","local-test"),"scientific_status":"NO_GO","qualified_prospective":False}
+    out={"schema_version":2,"origin":"EXPERIMENTAL_ROLLING_FORECAST","recorded_at":iso(recorded),"valid_start":iso(start),"amounts":amounts,"observations":observations,"frozen_preview":preview,"variants":variants,"published_version":active,"receipt_refs":receipts,"workflow_url":workflow,"code_sha":os.environ.get("GITHUB_SHA","local-test"),"scientific_status":"NO_GO","qualified_prospective":False}
     if persist:atomic_append(root/"rolling"/shard/(digest(out)+".json"),canonical(out)+b"\n")
     print("ROLLING_FORECAST",json.dumps({"recorded_at":out["recorded_at"],"valid_start":out["valid_start"],"observations":{k:v for k,v in observations.items() if k!="hourly"},"amounts":amounts,"frozen_preview":preview},allow_nan=False),flush=True)
     return out

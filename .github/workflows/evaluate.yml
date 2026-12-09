@@ -51,6 +51,7 @@ jobs:
       - run: python -m backend.daily_evaluation --data-dir .evaluation-data
       - run: python -m backend.evolution --data-dir .evaluation-data
       - run: python -c 'from backend.rolling_evaluation import persist_evaluation; from backend.contracts import iso; from datetime import datetime,timezone; r=persist_evaluation(".evaluation-data",iso(datetime.now(timezone.utc))); print("ROLLING_EVALUATION",r["attempts"],r["distinct_issues"],[(x["source"],x["matched_intervals"]) for x in r["sources"]])'
+      - run: python -c 'from backend.model_lifecycle import decision; from backend.contracts import iso; from datetime import datetime,timezone; import json; print("MODEL_LIFECYCLE",json.dumps(decision(".evaluation-data",iso(datetime.now(timezone.utc)),persist=True)))'
       - name: Commit only immutable evaluation records
         id: commit
         working-directory: .evaluation-data

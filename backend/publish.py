@@ -7,12 +7,13 @@ from .contracts import canonical,digest,utc,iso,HORIZONS,MODELS
 from .schema import validate
 from .ledger import read_issues
 from .labels import labels_as_of
-from .metrics import evaluate_common,aggregate_horizons
+from .metrics import evaluate_common,aggregate_horizons,episode_metrics
 from .evaluation import csv_bytes,PRED_FIELDS,LABEL_FIELDS
 from .qualification_audit import audit_all
 from .historical_replay import build_replay
 from .rolling_forecast import latest as rolling_latest
 from .rolling_evaluation import evaluate as rolling_evaluate
+from .model_lifecycle import decision as model_decision,published_rows,published_version
 from .ingestion.qualify import atomic_append
 
 MAX_SNAPSHOT=50_000_000
@@ -50,7 +51,10 @@ def build(root,out,data_commit,as_of,config=None):
     replay=build_replay()
     replay_path=put("historical_replay.json",replay)
     latest=envs[-1] if envs else None
-    latest_path=put("latest.json",{"issue":latest["issue"] if latest else None,"predictions":latest["predictions"] if latest else [],"status":"AVAILABLE" if latest else "NO_PROSPECTIVE_FORECASTS","cohort_id":cohort,"rolling":rolling_latest(root,as_of)})
+    rolling=rolling_latest(root,as_of)
+    if rolling is not None:
+        rolling={**rolling,"published_rows":published_rows(rolling),"published_version":published_version(rolling)}
+    latest_path=put("latest.json",{"issue":latest["issue"] if latest else None,"predictions":latest["predictions"] if latest else [],"status":"AVAILABLE" if latest else "NO_PROSPECTIVE_FORECASTS","cohort_id":cohort,"rolling":rolling})
     all_labels={s:labels_as_of(root,as_of,s) for s in SOURCES}
     index=[];groups={}
     for e in envs:groups.setdefault(e["issue"]["issue_time"][:7],[]).append(e)
@@ -74,7 +78,22 @@ def build(root,out,data_commit,as_of,config=None):
     rolling_history=put("rolling_history.json",rolling_result["history"])
     rolling_summary={k:v for k,v in rolling_result.items() if k!="history"}
     rolling_summary["history_path"]=rolling_history
-    metrics_path=put("metrics.json",{"rolling":rolling_summary,"historical":HISTORICAL,"historical_replay":replay_path,"prospective":metrics,"scientific_status":"NO_GO","registration_status":"NOT_REGISTERED"})
+    # Separate descriptive pooled comparison: original A refit replay plus actual
+    # published ERA5 outcomes; never a scientific independent performance claim.
+    pooled=[];by_version=[]
+    for h in HORIZONS:
+        for model in ("lightgbm","hybrid"):
+            a=[(i["issue_time"],p["p"],p["alert"],p["event"]) for i in replay["issues"] for p in i["predictions"] if p["model"]==model and p["horizon"]==h]
+            actual=[p for p in rolling_result["history"] if p["source"]=="ERA5-Land" and p["canonical"] and p["model"]==model and p["horizon"]==h and p["event"] is not None]
+            b=[(p["issue_time"],p["p"],p["alert"],p["event"]) for p in actual]
+            if {x[0] for x in a}&{x[0] for x in b}:raise ValueError("replay/live overlap")
+            pooled.append({"model":model,"horizon":h,"n_historical":len(a),"n_new":len(b),"n_warmup_historical":sum(p["warmup"] for i in replay["issues"] for p in i["predictions"] if p["model"]==model and p["horizon"]==h),"n_warmup_new":sum(p["warmup"] for p in actual),**episode_metrics(a+b)})
+            for version in sorted({p["release_sha256"] for p in actual}):
+                sample=[(p["issue_time"],p["p"],p["alert"],p["event"]) for p in actual if p["release_sha256"]==version]
+                by_version.append({"model":model,"horizon":h,"version":version,"n_warmup_new":sum(p["warmup"] for p in actual if p["release_sha256"]==version),**episode_metrics(sample)})
+    rolling_summary["pooled_descriptive"]=pooled
+    rolling_summary["by_version"]=by_version
+    metrics_path=put("metrics.json",{"lifecycle":model_decision(root,as_of),"rolling":rolling_summary,"historical":HISTORICAL,"historical_replay":replay_path,"prospective":metrics,"scientific_status":"NO_GO","registration_status":"NOT_REGISTERED"})
     # Only actual issue records; qualification cycles are separate, never forecast events.
     events=put("events.json",{"issues":[{"issue_time":e["issue"]["issue_time"],"alerts":[{"model":p["model"],"horizon":p["horizon"]} for p in e["predictions"] if p["alert"]],"warmup":e["issue"]["warmup"]} for e in envs],"qualification":[{"issue_time":c["issue_time"],"workflow_url":c["workflow_url"],"receipt_ids":c["receipt_ids"]} for c in cycles]})
     sid=digest([data_commit,as_of,cohort])

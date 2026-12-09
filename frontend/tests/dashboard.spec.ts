@@ -25,7 +25,7 @@ test('real alert flags match visible forecast and red border',async({page})=>{
  if(latest.rolling){
   await expect(page.getByRole('heading',{name:'Pronóstico futuro actualizado'})).toBeVisible();
   for(const h of [24,48,72]){
-   const expected=latest.rolling.frozen_preview.rows.some((p:any)=>p.horizon===h&&['lightgbm','hybrid'].includes(p.model)&&p.alert===true);
+   const expected=(latest.rolling.published_rows||latest.rolling.frozen_preview.rows).some((p:any)=>p.horizon===h&&['lightgbm','hybrid'].includes(p.model)&&p.alert===true);
    const card=page.locator('.rolling article[data-horizon="'+h+'"]');
    await expect(card.locator('.forecast-status')).toHaveAttribute('data-alert',String(expected));
    await expect(card).toHaveCSS('border-top-color',expected?'rgb(248, 113, 113)':'rgb(44, 61, 85)');
@@ -36,6 +36,7 @@ test('alert rendering for both original models and hidden controls (isolated bro
  test.skip(!latest.rolling,'requires actual rolling schema');
  const fixture=structuredClone(latest);
  for(const p of fixture.rolling.frozen_preview.rows)p.alert=(p.model==='hybrid'&&p.horizon===24)||(p.model==='lightgbm'&&p.horizon===48)||(p.model==='ablation'&&p.horizon===72);
+ if(fixture.rolling.published_rows)fixture.rolling.published_rows=fixture.rolling.frozen_preview.rows;
  const payload=JSON.stringify(fixture),manifest=structuredClone(m);
  manifest.checksums[m.latest]=createHash('sha256').update(payload).digest('hex');
  await page.route('**/data/manifest.json',route=>route.fulfill({json:manifest}));
@@ -64,3 +65,5 @@ test('performance directions and neutral metadata',async({page})=>{
 });
 
 test('full metric glossary and accumulated actual forecast rows',async({page})=>{await page.goto('./');await page.getByRole('button',{name:'Desempeño'}).click();await expect(page.getByRole('table',{name:'Desempeño acumulado publicado'})).toBeVisible();await page.getByText('Glosario de indicadores y columnas',{exact:false}).click();await expect(page.getByText('AP — Precisión promedio',{exact:false})).toBeVisible();await expect(page.locator('abbr[title*="Media de (p − y)²"]').first()).toBeVisible();await page.getByRole('button',{name:'Historial'}).click();await expect(page.getByRole('table',{name:'Historial acumulado de pronósticos'})).toBeVisible();await expect(page.locator('abbr[title*="Momento real de almacenamiento"]')).toBeVisible();});
+
+test('consolidated descriptive comparison preserves historical counts and version display',async({page})=>{await page.goto('./');await page.getByRole('button',{name:'Desempeño'}).click();const t=page.getByRole('table',{name:'Comparación histórica consolidada'});await expect(t).toBeVisible();await expect(t.locator('tbody tr')).toHaveCount(6);await expect(t.locator('th').filter({hasText:'Warm-up'})).toBeVisible();await expect(page.getByRole('table',{name:'Desempeño por versión'})).toBeVisible();});
