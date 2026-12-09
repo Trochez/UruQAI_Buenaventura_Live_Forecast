@@ -7,7 +7,6 @@ import tempfile
 import pandas as pd
 import numpy as np
 from .archive import verified_release, CONFIG
-from .runtime import inference_environment
 from .contracts import HORIZONS, MODELS
 
 def _times(series):
@@ -71,7 +70,7 @@ def _invoke_verified_release(root, release, frames):
         frame.to_csv(path,index=False)
         paths.append(path)
     out=root/"output.csv"
-    subprocess.run([sys.executable,"inference.py","--base",str(paths[0]),"--ecmwf",str(paths[1]),"--gefs",str(paths[2]),"--out",str(out)],cwd=release,check=True,timeout=1500,env=inference_environment())
+    subprocess.run([sys.executable,"inference.py","--base",str(paths[0]),"--ecmwf",str(paths[1]),"--gefs",str(paths[2]),"--out",str(out)],cwd=release,check=True,timeout=1500)
     result=pd.read_csv(out)
     if len(result)!=15*len(frames[0]) or set(result.model)!=set(MODELS) or set(result.horizon)!=set(HORIZONS) or result.duplicated(["model","horizon","issue_time"]).any() or not result.p.between(0,1).all():
         raise ValueError("incomplete or invalid frozen output")
@@ -124,6 +123,5 @@ def compare_predictions(got,expected,tolerance=1e-7):
     alerts=int((j.alert_got!=j.alert_expected).sum())
     warmup=int((j.warmup_got!=j.warmup_expected).sum())
     if not np.isfinite(err) or err>tolerance or alerts or warmup:
-        detail=j.assign(abs_error=(j.p_got-j.p_expected).abs()).groupby(["model","horizon"]).abs_error.max().sort_values(ascending=False).head(8).to_dict()
-        raise ValueError(f"frozen mismatch: {err}, {alerts}, {warmup}; by model/horizon: {detail}")
+        raise ValueError(f"frozen mismatch: {err}, {alerts}, {warmup}")
     return {"rows":len(j),"max_probability_error":err,"alert_mismatches":alerts,"warmup_mismatches":warmup}

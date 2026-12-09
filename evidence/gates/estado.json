@@ -36,7 +36,8 @@
       "id": "M01",
       "status": "DOING",
       "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249010294",
-      "blocker": "Python 3.13.5 installed on standard Ubuntu 24.04; transitive lock and CPU parity pending"
+      "blocker": "Python 3.13.5 installed on standard Ubuntu 24.04; transitive lock and CPU parity pending",
+      "note": "Numerical reproducibility still open: 48254455532 and 48254808361 failed cross-run archive smoke tolerance, no alert mismatches. Runtime experiment isolated."
     },
     {
       "id": "M02",
@@ -63,13 +64,15 @@
       "id": "M05",
       "status": "DOING",
       "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48252820913",
-      "blocker": "Frozen wrapper isolates historical A; tamper test and true prospective input tests pending"
+      "blocker": "Frozen wrapper isolates historical A; tamper test and true prospective input tests pending",
+      "note": "Numerical reproducibility still open: 48254455532 and 48254808361 failed cross-run archive smoke tolerance, no alert mismatches. Runtime experiment isolated."
     },
     {
       "id": "M06",
       "status": "DOING",
       "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48252820913",
-      "blocker": "Original prefix tests plus smoke comparison 112/712/1399 pass; restart/gap/cooldown pending"
+      "blocker": "Original prefix tests plus smoke comparison 112/712/1399 pass; restart/gap/cooldown pending",
+      "note": "Numerical reproducibility still open: 48254455532 and 48254808361 failed cross-run archive smoke tolerance, no alert mismatches. Runtime experiment isolated."
     },
     {
       "id": "M07",
@@ -86,15 +89,17 @@
     },
     {
       "id": "D02",
-      "status": "DOING",
-      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48253896326",
-      "blocker": "Qualification writer and cron implemented; await actual run and four distinct nominal cycles; not forecast evidence"
+      "status": "PASS",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48254455554",
+      "blocker": null,
+      "note": "Full archived raw parity 4197 rows per provider, live HTTP 200, persisted raw bytes and receipt; remote commit 15c78b678e688ef79b40429e376c64d87dd57ac7. D06/G2 still open."
     },
     {
       "id": "D03",
-      "status": "DOING",
-      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48253896326",
-      "blocker": "Qualification writer and cron implemented; await actual run and four distinct nominal cycles; not forecast evidence"
+      "status": "PASS",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48254455554",
+      "blocker": null,
+      "note": "Full archived raw parity 4197 rows per provider, live HTTP 200, persisted raw bytes and receipt; remote commit 15c78b678e688ef79b40429e376c64d87dd57ac7. D06/G2 still open."
     },
     {
       "id": "D04",
@@ -112,8 +117,8 @@
     {
       "id": "D06",
       "status": "DOING",
-      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48253896326",
-      "blocker": "Qualification writer and cron implemented; await actual run and four distinct nominal cycles; not forecast evidence"
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48254455554",
+      "blocker": "1/4 distinct issue cycles durably persisted; remaining three plus independent receipt audit, publication qualification. No forecasts yet."
     },
     {
       "id": "D07",
