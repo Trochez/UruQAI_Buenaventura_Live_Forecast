@@ -54,9 +54,10 @@
     },
     {
       "id": "M04",
-      "status": "DOING",
-      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48253896326",
-      "blocker": "Calendar exact across all A; raw/base parity and leap day tests in CI"
+      "status": "PASS",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48254102016",
+      "blocker": null,
+      "note": "1399 base, 4197 ECMWF, 4197 GEFS raw parity plus leap-day tests (19 tests)"
     },
     {
       "id": "M05",
@@ -87,19 +88,20 @@
       "id": "D02",
       "status": "DOING",
       "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48253896326",
-      "blocker": "ECMWF parser and explicit-run GET passed real probe; durable raw/receipt integration pending"
+      "blocker": "Qualification writer and cron implemented; await actual run and four distinct nominal cycles; not forecast evidence"
     },
     {
       "id": "D03",
       "status": "DOING",
       "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48253896326",
-      "blocker": "GEFS parser and exact run request passed real probe, 31 members; durable raw receipt integration pending"
+      "blocker": "Qualification writer and cron implemented; await actual run and four distinct nominal cycles; not forecast evidence"
     },
     {
       "id": "D04",
-      "status": "DOING",
-      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48253896326",
-      "blocker": "Exact transforms implemented; all A raw parity CI pending"
+      "status": "PASS",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48254102016",
+      "blocker": null,
+      "note": "1399 base, 4197 ECMWF, 4197 GEFS raw parity plus leap-day tests (19 tests)"
     },
     {
       "id": "D05",
@@ -111,7 +113,7 @@
       "id": "D06",
       "status": "DOING",
       "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48253896326",
-      "blocker": "One real read-only probe passed; no raw persistence; four qualified cycles and rights/limits pending"
+      "blocker": "Qualification writer and cron implemented; await actual run and four distinct nominal cycles; not forecast evidence"
     },
     {
       "id": "D07",
