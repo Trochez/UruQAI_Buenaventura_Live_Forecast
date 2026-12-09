@@ -1,0 +1,60 @@
+name: Real source qualification
+on:
+  schedule:
+    - cron: '37 0,1,2,6,7,8,12,13,14,18,19,20 * * *'
+  workflow_dispatch:
+  push:
+    branches: ['implementation/live-sources-v1']
+    paths: ['backend/ingestion/qualify.py', '.github/workflows/qualify.yml']
+permissions:
+  contents: read
+concurrency:
+  group: uruqai-data-writer
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'Trochez/UruQAI_Buenaventura_Live_Forecast'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: data
+          path: .qualification-data
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065b
+        with:
+          python-version: '3.13.5'
+      - run: python -m pip install jsonschema==4.25.1
+      - name: Capture source evidence
+        id: capture
+        shell: bash
+        run: |
+          set +e
+          python -m backend.ingestion.qualify --data-dir .qualification-data
+          rc=$?
+          echo "status=$rc" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: Commit and verify append-only source evidence
+        working-directory: .qualification-data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          if git diff --cached --quiet; then exit 0; fi
+          if git diff --cached --name-status | grep -v '^A[[:space:]]'; then
+            echo "Non-append change detected"; exit 1
+          fi
+          git commit -m "data: append source qualification evidence run ${GITHUB_RUN_ID}"
+          git push origin HEAD:refs/heads/data
+          remote=$(git ls-remote origin refs/heads/data | cut -f1)
+          test "$remote" = "$(git rev-parse HEAD)"
+          echo "QUALIFICATION_DATA_COMMIT=$remote"
+      - name: Report qualification status
+        env:
+          CAPTURE_STATUS: ${{ steps.capture.outputs.status }}
+        run: test "$CAPTURE_STATUS" = 0

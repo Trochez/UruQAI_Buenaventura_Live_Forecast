@@ -1,5 +1,6 @@
 """Frozen inference wrapper. Input acceptance is not source qualification."""
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -8,6 +9,7 @@ import pandas as pd
 import numpy as np
 from .archive import verified_release, CONFIG
 from .contracts import HORIZONS, MODELS
+from .runtime_profile import PORTABLE_ENV
 
 def _times(series):
     if not series.astype(str).str.contains(r"(?:Z|\+00:00)$",regex=True).all():
@@ -70,7 +72,7 @@ def _invoke_verified_release(root, release, frames):
         frame.to_csv(path,index=False)
         paths.append(path)
     out=root/"output.csv"
-    subprocess.run([sys.executable,"inference.py","--base",str(paths[0]),"--ecmwf",str(paths[1]),"--gefs",str(paths[2]),"--out",str(out)],cwd=release,check=True,timeout=1500)
+    subprocess.run([sys.executable,"inference.py","--base",str(paths[0]),"--ecmwf",str(paths[1]),"--gefs",str(paths[2]),"--out",str(out)],cwd=release,env={**os.environ,**PORTABLE_ENV},check=True,timeout=1500)
     result=pd.read_csv(out)
     if len(result)!=15*len(frames[0]) or set(result.model)!=set(MODELS) or set(result.horizon)!=set(HORIZONS) or result.duplicated(["model","horizon","issue_time"]).any() or not result.p.between(0,1).all():
         raise ValueError("incomplete or invalid frozen output")

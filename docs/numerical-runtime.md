@@ -1,0 +1,3 @@
+# Numerical runtime evidence
+
+Run 48254455532 failed 112-issue smoke comparison: max absolute error 1.6396942370544565e-7, 0 alert/warmup mismatches. Run 48254808361 (fixed AVX2/threads/transitive versions) failed at 2.8246830352518515e-7, 0 alert/warmup mismatches; largest deviations ablation 72h, hybrid 72h/48h. Original verifier still passed in both, 20,985 rows. Plan tolerance 1e-7 unchanged. Experiment retained on branch implementation/model-runtime-investigation-v1, HEAD f33f3f7675fa5b00ae0e24baaa50da953ac32f6c. This PR restores prior inference wrapper and dependency settings, scopes changes to source feature parity and qualification. G1 remains pending; neither source qualification nor its cron may emit forecasts or imply model parity.
