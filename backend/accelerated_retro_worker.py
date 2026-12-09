@@ -2,7 +2,7 @@
 import json,sys,hashlib,gzip
 from pathlib import Path
 from datetime import timedelta
-release,src,out=map(Path,sys.argv[1:4])
+release,src,out=(Path(x).resolve() for x in sys.argv[1:4])
 repo=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(repo));sys.path.insert(0,str(release))
 import frozen as f
@@ -27,7 +27,7 @@ def load():
         for x in doc["items"]:
             t=utc(x["issue_time"])
             if x["issue_time"][:7]!=month:raise ValueError("shard date")
-            for receipt in x["receipts"]+[x["label_receipt"]]:
+            for receipt in x["receipts"]+([x["label_receipt"]] if "label_receipt" in x else []):
                 q=Path(receipt["raw_file"])
                 if q.is_absolute() or ".." in q.parts or q.parts[0]!="raw":raise ValueError("raw path")
                 raw=gzip.decompress((p.parent/q).read_bytes())
