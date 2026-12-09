@@ -115,12 +115,17 @@ def run(root,now,workflow):
     if not re.fullmatch(r"https://github\.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/[0-9]+",workflow):raise ValueError("invalid workflow provenance")
     config=json.loads((ROOT/"config/cohort.json").read_text())
     envs=list(read_issues(root))
-    if not envs:return 0
     cycles={c["issue_time"]:c for c in audit_all(root)}
     for e in envs:
         i=validate("issue",e["issue"]);t=utc(i["issue_time"])
         if i["cohort_id"]!=config["cohort_id"] or i["release_sha256"]!=CONFIG["archive_sha256"] or not t<=utc(i["recorded_at"])<t+timedelta(hours=3) or i["issue_time"] not in cycles or sorted(i["source_receipt_ids"])!=cycles[i["issue_time"]]["receipt_ids"]:
             raise ValueError("unqualified prospective ledger")
+    # Shared outcome for identical nominal issue/horizon; do not duplicate labels.
+    from ..rolling_evaluation import label_issues
+    by_time={e["issue"]["issue_time"]:e for e in envs}
+    for e in label_issues(root,iso(now)):by_time.setdefault(e["issue"]["issue_time"],e)
+    envs=list(by_time.values())
+    if not envs:return 0
     existing=prior_labels(root);total=0;errors=[]
     for source in LATENCY:
         pending=eligible(envs,now,source,existing)

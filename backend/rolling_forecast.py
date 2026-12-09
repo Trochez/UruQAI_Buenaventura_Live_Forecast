@@ -128,7 +128,7 @@ def run(root,now,workflow,persist=True):
     print("ROLLING_FORECAST",json.dumps({"recorded_at":out["recorded_at"],"valid_start":out["valid_start"],"observations":{k:v for k,v in observations.items() if k!="hourly"},"amounts":amounts,"frozen_preview":preview},allow_nan=False),flush=True)
     return out
 
-def latest(root,as_of):
+def records(root,as_of):
     cutoff=utc(as_of);records=[]
     for p in Path(root).glob("rolling/*/*/*.json"):
         o=json.loads(p.read_bytes())
@@ -140,10 +140,11 @@ def latest(root,as_of):
             raw=(Path(root)/q).read_bytes()
             if hashlib.sha256(raw).hexdigest()!=r["original_sha256"] or len(raw)!=r["bytes"]:raise ValueError("rolling receipt mismatch")
         if utc(o["recorded_at"])<=cutoff:records.append(o)
-    if not records:return None
-    out=max(records,key=lambda o:utc(o["recorded_at"]))
-    # Public metadata, not raw response bodies.
-    return out
+    return sorted(records,key=lambda o:(utc(o["recorded_at"]),digest(o)))
+
+def latest(root,as_of):
+    history=records(root,as_of)
+    return history[-1] if history else None
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--data-dir",required=True);p.add_argument("--probe",action="store_true");a=p.parse_args()

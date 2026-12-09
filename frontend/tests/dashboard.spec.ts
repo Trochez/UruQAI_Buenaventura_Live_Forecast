@@ -55,10 +55,12 @@ test('alert rendering for both original models and hidden controls (isolated bro
 test('performance directions and neutral metadata',async({page})=>{
  await page.goto('./');await page.getByRole('button',{name:'Desempeño'}).click();
  await expect(page.locator('th').filter({hasText:/^Brier/}).locator('[data-direction="down"]').first()).toBeVisible();
- await expect(page.locator('th').filter({hasText:/^Precision/}).locator('[data-direction="up"]')).toBeVisible();
- await expect(page.locator('th').filter({hasText:/^FP/}).locator('[data-direction="down"]')).toBeVisible();
+ await expect(page.locator('th').filter({hasText:/^Precision/}).locator('[data-direction="up"]').first()).toBeVisible();
+ await expect(page.locator('th').filter({hasText:/^FP/}).locator('[data-direction="down"]').first()).toBeVisible();
  await expect(page.locator('th').filter({hasText:/^Status$/}).locator('.metric-direction')).toHaveCount(0);
  await expect(page.getByText('Mayor es mejor',{exact:false}).first()).toBeVisible();
  await page.getByRole('button',{name:'Change language / Cambiar idioma'}).click();
  await expect(page.locator('[data-direction="down"]').first()).toHaveAttribute('title','Lower is better');
 });
+
+test('full metric glossary and accumulated actual forecast rows',async({page})=>{await page.goto('./');await page.getByRole('button',{name:'Desempeño'}).click();await expect(page.getByRole('table',{name:'Desempeño acumulado publicado'})).toBeVisible();await page.getByText('Glosario de indicadores y columnas',{exact:false}).click();await expect(page.getByText('AP — Precisión promedio',{exact:false})).toBeVisible();await expect(page.locator('abbr[title*="Media de (p − y)²"]').first()).toBeVisible();await page.getByRole('button',{name:'Historial'}).click();await expect(page.getByRole('table',{name:'Historial acumulado de pronósticos'})).toBeVisible();await expect(page.locator('abbr[title*="Momento real de almacenamiento"]')).toBeVisible();});

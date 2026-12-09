@@ -12,6 +12,7 @@ from .evaluation import csv_bytes,PRED_FIELDS,LABEL_FIELDS
 from .qualification_audit import audit_all
 from .historical_replay import build_replay
 from .rolling_forecast import latest as rolling_latest
+from .rolling_evaluation import evaluate as rolling_evaluate
 from .ingestion.qualify import atomic_append
 
 MAX_SNAPSHOT=50_000_000
@@ -69,7 +70,11 @@ def build(root,out,data_commit,as_of,config=None):
             for warmup in (True,False):
                 rows=evaluate_common(selected,all_labels[s],s,as_of,cohort,warmup)
                 metrics.append({"source":s,"window":str(w),"warmup":warmup,"rows":rows,"aggregate":aggregate_horizons(rows)})
-    metrics_path=put("metrics.json",{"historical":HISTORICAL,"historical_replay":replay_path,"prospective":metrics,"scientific_status":"NO_GO","registration_status":"NOT_REGISTERED"})
+    rolling_result=rolling_evaluate(root,as_of)
+    rolling_history=put("rolling_history.json",rolling_result["history"])
+    rolling_summary={k:v for k,v in rolling_result.items() if k!="history"}
+    rolling_summary["history_path"]=rolling_history
+    metrics_path=put("metrics.json",{"rolling":rolling_summary,"historical":HISTORICAL,"historical_replay":replay_path,"prospective":metrics,"scientific_status":"NO_GO","registration_status":"NOT_REGISTERED"})
     # Only actual issue records; qualification cycles are separate, never forecast events.
     events=put("events.json",{"issues":[{"issue_time":e["issue"]["issue_time"],"alerts":[{"model":p["model"],"horizon":p["horizon"]} for p in e["predictions"] if p["alert"]],"warmup":e["issue"]["warmup"]} for e in envs],"qualification":[{"issue_time":c["issue_time"],"workflow_url":c["workflow_url"],"receipt_ids":c["receipt_ids"]} for c in cycles]})
     sid=digest([data_commit,as_of,cohort])
