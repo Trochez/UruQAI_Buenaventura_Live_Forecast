@@ -13,10 +13,18 @@ def inventory():
         print("INPUT_SCHEMA",json.dumps(schema,sort_keys=True))
         for n in ("development_A.csv","features_verified.csv","gefs_verified.csv","smoke_A.csv"):
             with z.open("release/"+n) as f:
-                print("CSV_HEADER",n,next(csv.reader(io.TextIOWrapper(f,encoding="utf-8-sig"))))
+                reader=csv.DictReader(io.TextIOWrapper(f,encoding="utf-8-sig"))
+                print("CSV_HEADER",n,reader.fieldnames)
+                if "publication_verified" in reader.fieldnames:
+                    from collections import Counter
+                    counts=Counter(row["publication_verified"] for row in reader)
+                    print("PUBLICATION_VALUES",n,dict(counts))
         for n in ("inference.py","core.py","experiment.py","frozen.py","evaluate.py"):
             tree=ast.parse(z.read("release/"+n))
             print("FUNCTIONS",n,[x.name for x in tree.body if isinstance(x,(ast.FunctionDef,ast.ClassDef))])
+            if n=="inference.py":
+                func=next(x for x in tree.body if isinstance(x,ast.FunctionDef) and x.name=="read_inputs")
+                print("ORIGINAL_READ_INPUTS",ast.unparse(func))
     path=ORIGINALS/"Fuentes_Meteorologicas_A_y_Adquisicion.zip"
     def walk(z,prefix="",depth=0):
         if depth>3: return
