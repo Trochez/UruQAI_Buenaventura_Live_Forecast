@@ -1,6 +1,9 @@
 name: Same-model weight refit
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['backend/refit_guard.py','backend/refit_dataset.py','backend/refit_original_worker.py','.github/workflows/refit.yml']
   schedule:
     - cron: '45 5 * * *'
 permissions:

@@ -139,7 +139,12 @@ def run(root,now,workflow):
         except (ValueError,KeyError,TypeError,AssertionError,urllib.error.URLError,TimeoutError) as e:
             errors.append(source)
             print("LABEL_SOURCE_BLOCKED",source,type(e).__name__,getattr(e,"code",None),flush=True)
-    if errors:raise ValueError("label source retrieval failed: "+",".join(errors))
+    # Retain valid evidence from a working independent source even if the other
+    # is temporarily unavailable. Record the failed sources explicitly.
+    if errors:
+        report={"workflow_url":workflow,"checked_at":iso(now),"blocked_sources":errors,"valid_labels_written":total}
+        atomic_append(root/"label_attempts"/now.strftime('%Y/%m')/(digest(report)+'.json'),canonical(report)+b'\n')
+        print('LABEL_PARTIAL_SOURCE_FAILURE',','.join(errors),flush=True)
     return total
 
 def main():

@@ -13,6 +13,11 @@ def run(root,as_of):
     if not train:
         report={"status":"INSUFFICIENT_CLOSED_REAL_DATA","available_complete_issues":len(samples),"required_train":240,"required_validation":120,"promotion":False}
         print("REFIT_STATUS",json.dumps(report));return report
+    dataset_sha=digest([train,val])
+    for path in Path(root).glob('refit_reports/*.json'):
+        prior=json.loads(path.read_bytes())
+        if prior.get('dataset_sha256')==dataset_sha and prior.get('archive_sha256')==CONFIG['archive_sha256']:
+            print('REFIT_ALREADY_EVALUATED',dataset_sha,prior['status']);return prior
     # A replay is for retention; never counted as independent performance.
     with tempfile.TemporaryDirectory(prefix="uruqai-refit-") as tmp:
         p=Path(tmp);verified_release(p/"verified");release=p/"verified/release"
@@ -20,7 +25,7 @@ def run(root,as_of):
         out=p/"candidate";out.mkdir()
         subprocess.run([sys.executable,str(ROOT/"backend/refit_original_worker.py"),str(release),str(inp),str(out)],cwd=release,env={**os.environ,**PORTABLE_ENV},check=True,timeout=2400)
         report=json.loads((out/"report.json").read_bytes())
-        report.update({"as_of":as_of,"archive_sha256":CONFIG["archive_sha256"],"dataset_sha256":digest([train,val]),"promotion":False,"code_sha":os.environ.get("GITHUB_SHA","local")})
+        report.update({"as_of":as_of,"archive_sha256":CONFIG["archive_sha256"],"dataset_sha256":dataset_sha,"promotion":False,"code_sha":os.environ.get("GITHUB_SHA","local")})
         artifact=out/"models.joblib"
         if report["status"]=="SHADOW_CANDIDATE":
             raw=artifact.read_bytes()
