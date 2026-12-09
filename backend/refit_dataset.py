@@ -11,7 +11,8 @@ from .labels import labels_as_of,label_id
 def reconstruct(root,record):
     root=Path(root);t=record["valid_start"];ctx=record["frozen_preview"]["context"]
     # Archived context was retrieved in the same original recorded run.
-    expected=[iso(utc(t)-timedelta(hours=6*i)) for i in range(ctx["used_input_issues"],0,-1)]+[t]
+    expected=ctx.get("input_issue_times") or [iso(utc(t)-timedelta(hours=6*i)) for i in range(ctx["used_input_issues"],0,-1)]+[t]
+    if expected!=sorted(set(expected)) or expected[-1]!=t or len(expected)!=ctx["used_input_issues"]+1:raise ValueError("input context sequence")
     refs={}
     for receipt in record["receipt_refs"]:
         if receipt["name"] in refs:raise ValueError("ambiguous receipt name")
@@ -25,7 +26,7 @@ def reconstruct(root,record):
         doc=json.loads(refs["ecmwf:"+issue])
         run=iso(parse(doc["hourly"]["time"][0]))
         e=ecmwf_features(issue,run,doc)
-        g=gefs_features(issue,json.loads(refs["gefs:"+gefs_run(issue)]))
+        g=gefs_features(issue,json.loads(refs.get("gefs_for:"+issue) or refs["gefs:"+gefs_run(issue)]))
         if issue==t:
             if run!=record["frozen_preview"]["ecmwf_run"] or g[0]["gefs_run"]!=record["frozen_preview"]["gefs_run"]:raise ValueError("current run mismatch")
         base.append(base_features(issue,e));ec+=e;ge+=g

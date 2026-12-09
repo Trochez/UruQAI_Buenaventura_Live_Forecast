@@ -33,56 +33,81 @@ def historical_slots(issue):
     t=utc(issue)
     return [iso(t-timedelta(hours=6*i)) for i in range(16,0,-1)]
 
-def frozen_preview(now):
+def persisted_context(root,now,issue):
+    """Earliest recorded pair per nominal slot, only receipts available before now."""
+    from .ingestion.forecasts import gefs_run
+    result={}
+    for o in records(root,iso(now)):
+        p=o["frozen_preview"];ctx=p["context"];t=o["valid_start"]
+        slots=ctx.get("input_issue_times") or [iso(utc(t)-timedelta(hours=6*i)) for i in range(ctx["used_input_issues"],0,-1)]+[t]
+        by={r["name"]:r for r in o["receipt_refs"]}
+        for s in slots:
+            if s>=issue or s in result:continue
+            e=by.get("ecmwf:"+s);g=by.get("gefs_for:"+s) or by.get("gefs:"+gefs_run(s))
+            if e is None or g is None:raise ValueError("missing persisted input pair")
+            result[s]=(e,g)
+    return result
+
+def frozen_preview(now,root=None):
     import pandas as pd
     from .inference import _validate_inputs,_invoke_verified_release
+    from .ingestion.forecasts import gefs_run
     t=now.replace(hour=now.hour//6*6,minute=0,second=0,microsecond=0)+timedelta(hours=6)
     issue=iso(t);raws=[];cache={}
     def fetch_gefs(i):
         q=gefs_request(i);key=canonical(q)
         if key not in cache:
-            d,raw,m=fetch_json(GEFS_URL,q)
-            cache[key]=d;raws.append(("gefs:"+q["queries"][0]["initTime"],raw,m))
-        return gefs_features(i,cache[key])
+            d,raw,m=fetch_json(GEFS_URL,q);cache[key]=(d,raw,m)
+        d,raw,m=cache[key]
+        raws.append(("gefs_for:"+i,raw,m))
+        return gefs_features(i,d)
     def fetch_issue(i):
         for age in (6,12):
             run=iso(utc(i)-timedelta(hours=age))
             if utc(run)>now:continue
             try:
                 d,raw,meta=fetch_json(ecmwf_request(i,run));e=ecmwf_features(i,run,d)
-                raws.append(("ecmwf:"+i,raw,meta));break
+                break
             except (ValueError,KeyError,TypeError,urllib.error.URLError,TimeoutError) as err:
                 if getattr(err,"code",None) in (401,402,403,429,503):raise
         else:raise ValueError("no ECMWF single run for "+i)
-        return base_features(i,e),e,fetch_gefs(i),run
-    # Fetch the current target first, so a missing archived slot cannot silently
-    # replace the actual forward-looking prediction with a historical result.
+        g=fetch_gefs(i);raws.append(("ecmwf:"+i,raw,meta))
+        return base_features(i,e),e,g,run
+    def reuse(i,pair):
+        e,g=pair
+        eraw=(Path(root)/e["path"]).read_bytes();graw=(Path(root)/g["path"]).read_bytes()
+        doc=json.loads(eraw);run=iso(parse(doc["hourly"]["time"][0]))
+        ef=ecmwf_features(i,run,doc);gf=gefs_features(i,json.loads(graw))
+        # Same original bytes and retrieval timestamps; preserve stored payload paths.
+        raws.extend([("ecmwf:"+i,eraw,{k:v for k,v in e.items() if k!="name"}),("gefs_for:"+i,graw,{k:v for k,v in g.items() if k!="name"})])
+        return base_features(i,ef),ef,gf,run
     current=fetch_issue(issue)
-    slots=historical_slots(issue);past=[]
-    for i in slots:
-        try:past.append(fetch_issue(i))
+    saved=persisted_context(root,now,issue) if root is not None else {}
+    past={}
+    # Accumulate previous recorded inputs, then fill missing recent seed slots.
+    for i,pair in sorted(saved.items()):past[i]=reuse(i,pair)
+    seed=historical_slots(issue)
+    for i in seed:
+        if i in past:continue
+        try:past[i]=fetch_issue(i)
         except (ValueError,KeyError,TypeError,urllib.error.URLError,TimeoutError) as err:
             print("ROLLING_CONTEXT_SLOT_UNAVAILABLE",i,type(err).__name__,getattr(err,"code",None),flush=True)
             if getattr(err,"code",None) in (401,402,403,429,503):break
-    complete=len(past)==16
-    # Partial historical sequences cannot substitute for a complete 96h prefix.
-    # Still provide a forward original-model preview, labeled current-only.
-    prefix=(past if complete else [])+[current]
+    slots=sorted(past)+[issue]
+    prefix=[past[i] for i in sorted(past)]+[current]
     with tempfile.TemporaryDirectory(prefix="uruqai-preview-") as tmp:
-        root=Path(tmp);verified_release(root/"archive");release=root/"archive/release"
+        root_tmp=Path(tmp);verified_release(root_tmp/"archive");release=root_tmp/"archive/release"
         schema=json.loads((release/"input_schema.json").read_text())
         frames=[pd.DataFrame([v[0] for v in prefix],columns=schema["base"]),pd.DataFrame([r for v in prefix for r in v[1]],columns=schema["ecmwf"]),pd.DataFrame([r for v in prefix for r in v[2]],columns=schema["gefs"])]
         assert all(not bool(v) for frame in frames[1:] for v in frame.publication_verified)
-        # Experimental archive/forecast input contract ONLY. No qualification
-        # or prospective publication flag is set and no certified ledger write.
         checked=_validate_inputs(*frames,schema,historical_archive=True)
-        pred=_invoke_verified_release(root,release,checked)
+        pred=_invoke_verified_release(root_tmp,release,checked)
         selected=pred[pd.to_datetime(pred.issue_time,utc=True,format="mixed")==t]
         rows=[{"model":v.model,"horizon":int(v.horizon),"p":finite_number(float(v.p),0,1),"alert":bool(v.alert),"warmup":bool(v.warmup),"valid_end":iso(t+int(v.horizon)*HOUR)} for v in selected.itertuples()]
-    if len(rows)!=15 or {(v["model"],v["horizon"]) for v in rows}!={(m,h) for m in MODELS for h in HORIZONS} or any(not v["warmup"] for v in rows):raise ValueError("preview incomplete")
+    if len(rows)!=15 or {(v["model"],v["horizon"]) for v in rows}!={(m,h) for m in MODELS for h in HORIZONS} or any(v["warmup"]!=(len(past)<112) for v in rows):raise ValueError("preview incomplete")
     if datetime.now(timezone.utc)>=t:raise ValueError("preview issue no longer future")
     amounts=[{"horizon":e["horizon"],"valid_end":iso(t+e["horizon"]*HOUR),"ecmwf_mm":e["rain_sum"],"gefs_mean_mm":g["gefs_mean_mm"]} for e,g in zip(current[1],current[2],strict=True)]
-    context={"status":"COMPLETE" if complete else "INCOMPLETE","requested_hours":96,"input_issues":len(past),"used_input_issues":16 if complete else 0,"start":slots[0],"end":issue,"source":"historical ECMWF/GEFS forecast runs retrieved now","publication_verified":False,"warmup_required_issues":112}
+    context={"status":"COMPLETE" if all(i in past for i in seed) else "INCOMPLETE","requested_hours":96,"input_issues":len(past),"used_input_issues":len(past),"input_issue_times":slots,"start":slots[0],"end":issue,"source":"accumulated previously retrieved ECMWF/GEFS runs plus recent missing slots","publication_verified":False,"warmup_required_issues":112}
     return {"status":"EXPERIMENTAL_UNQUALIFIED","issue_time":issue,"ecmwf_run":current[3],"gefs_run":current[2][0]["gefs_run"],"release_sha256":CONFIG["archive_sha256"],"rows":rows,"training":"frozen original weights; no rolling refit","publication_verified":False,"context":context},amounts,raws
 
 def observation_context(now,raws):
@@ -110,7 +135,7 @@ def observation_context(now,raws):
 def run(root,now,workflow,persist=True):
     root=Path(root)
     if not re.fullmatch(r"https://github\.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/[0-9]+",workflow):raise ValueError("workflow")
-    preview,amounts,raws=frozen_preview(now)
+    preview,amounts,raws=frozen_preview(now,root)
     observations=observation_context(now,raws)
     recorded=datetime.now(timezone.utc)
     start=utc(preview["issue_time"])
@@ -120,8 +145,8 @@ def run(root,now,workflow,persist=True):
     for name,raw,meta in raws:
         sha=hashlib.sha256(raw).hexdigest()
         if sha!=meta["original_sha256"] or len(raw)!=meta["bytes"] or utc(meta["fetched_at"])>recorded:raise ValueError("retrieval integrity")
-        path=Path("rolling_raw")/shard/(sha+".json")
-        receipts.append({"name":name,"path":str(path),**meta})
+        path=Path(meta.get("path",str(Path("rolling_raw")/shard/(sha+".json"))))
+        receipts.append({**meta,"name":name,"path":str(path)})
         if persist:atomic_append(root/path,raw)
     out={"schema_version":2,"origin":"EXPERIMENTAL_ROLLING_FORECAST","recorded_at":iso(recorded),"valid_start":iso(start),"amounts":amounts,"observations":observations,"frozen_preview":preview,"receipt_refs":receipts,"workflow_url":workflow,"code_sha":os.environ.get("GITHUB_SHA","local-test"),"scientific_status":"NO_GO","qualified_prospective":False}
     if persist:atomic_append(root/"rolling"/shard/(digest(out)+".json"),canonical(out)+b"\n")

@@ -14,3 +14,9 @@ def test_embargo_and_delayed_labels():
     assert len(tr)>=240 and len(val)>=120
     boundary=utc(val[0]["issue_time"])
     assert all(utc(l["available_at"])<=boundary for s in tr for l in s["labels"])
+
+
+def test_original_records_reconstruct(tmp_path):
+    # Empty store cannot invent any accumulated context.
+    from backend.rolling_forecast import persisted_context
+    assert persisted_context(tmp_path,utc("2026-12-09T12:00:00Z"),"2026-12-09T18:00:00Z")=={}
