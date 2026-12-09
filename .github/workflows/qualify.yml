@@ -3,9 +3,6 @@ on:
   schedule:
     - cron: '37 0,1,2,6,7,8,12,13,14,18,19,20 * * *'
   workflow_dispatch:
-  push:
-    branches: ['implementation/live-sources-v1']
-    paths: ['backend/ingestion/qualify.py', '.github/workflows/qualify.yml']
 permissions:
   contents: read
 concurrency:
@@ -13,9 +10,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   qualify:
-    if: github.repository == 'Trochez/UruQAI_Buenaventura_Live_Forecast'
+    if: github.repository == 'Trochez/UruQAI_Buenaventura_Live_Forecast' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 30
+    outputs:
+      data_commit: ${{ steps.commit.outputs.data_commit }}
     permissions:
       contents: write
     steps:
@@ -61,6 +60,7 @@ jobs:
           echo "status=$rc" >> "$GITHUB_OUTPUT"
           exit 0
       - name: Commit and verify append-only source evidence
+        id: commit
         working-directory: .qualification-data
         run: |
           git config user.name "github-actions[bot]"
@@ -75,7 +75,19 @@ jobs:
           remote=$(git ls-remote origin refs/heads/data | cut -f1)
           test "$remote" = "$(git rev-parse HEAD)"
           echo "QUALIFICATION_DATA_COMMIT=$remote"
+          echo "data_commit=$remote" >> "$GITHUB_OUTPUT"
       - name: Report qualification status
         env:
           CAPTURE_STATUS: ${{ steps.capture.outputs.status }}
         run: test "$CAPTURE_STATUS" = 0
+
+  publish:
+    needs: qualify
+    if: needs.qualify.result == 'success' && needs.qualify.outputs.data_commit != ''
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      data_commit: ${{ needs.qualify.outputs.data_commit }}
