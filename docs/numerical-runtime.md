@@ -1,0 +1,5 @@
+# Numerical reproducibility investigation
+
+CI 48254455532: original verification passed (20,985 rows, 4,200 replayed decisions, prefix alert invariance) but the separate archived-smoke comparison at 112 issues failed with max probability error 1.6396942370544565e-7, zero alert and warm-up discrepancies. The plan limit remains 1e-7. No original artifact or threshold changed. Prior 48252820913 passed exactly, suggesting numerical runtime variation rather than a source transformation regression; CPU/library path remains a hypothesis until tested.
+
+Pin transitive packages to observed environment and set a fixed AVX2, one-thread CPU math contract for the original CI invocation and the prospective wrapper. Require same archived smoke tolerance, exact alerts, original verification, no model modification. Confirm on independent hosted runners before accepting. If the gate still fails, keep the PR blocked and investigate the specific model/horizon; do not increase tolerance or cherry-pick a passing run.
