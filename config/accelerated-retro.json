@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "cohort_id": "RETRO_NEW_2026_JUL_NOV_V1",
+  "origin": "ARCHIVED_EXPLICIT_RUNS_RETRIEVED_AFTER_OUTCOME",
+  "start": "2026-07-01T00:00:00Z",
+  "end_exclusive": "2026-12-01T00:00:00Z",
+  "validation_start": "2026-10-16T00:00:00Z",
+  "assumed_label_latency_days": 5,
+  "embargo_hours": 72,
+  "train_min": 240,
+  "validation_min": 120,
+  "minimum_coverage": 0.95,
+  "minimum_train_events": 20,
+  "minimum_validation_events": 10,
+  "minimum_validation_episodes": 10,
+  "shards": [
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+  ],
+  "scientific_status": "EXPLORATORY_NOT_PROSPECTIVE",
+  "promotion_allowed": false
+}

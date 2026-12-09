@@ -49,7 +49,19 @@ def parse_era5_hourly(rows,metadata,contract):
         raise ValueError("ERA5-Land grid/revision")
     times=[utc(x["time"]) for x in rows]
     if not times or any(b-a!=timedelta(hours=1) for a,b in zip(times,times[1:])):raise ValueError("ERA5-Land hourly axis")
-    return {"source":"ERA5-Land","grid":tuple(metadata["grid"]),"version":metadata["revision"],"snapshot_id":metadata["revision"],"interval_minutes":60,"timestamp_convention":"start","series":[{"start":iso(t-timedelta(hours=1)),"rain_mm":None if r["total_precipitation"] is None else finite_number(r["total_precipitation"],0)*1000,"quality_index":None} for t,r in zip(times,rows,strict=True)]}
+    # Negative deaccumulated values can arise from numerical packing artifacts.
+    # Accept only sub-millimetre-roundoff (<=0.001 mm); larger negatives are missing,
+    # never converted into observed dry hours. Raw values remain in the point receipt.
+    series=[];clamped=0;rejected=0;negative=[]
+    for t,r in zip(times,rows,strict=True):
+        raw=r["total_precipitation"];v=None if raw is None else finite_number(raw)*1000
+        if v is not None and v<0:
+            negative.append(v)
+            if v>=-0.001:v=0.0;clamped+=1
+            else:v=None;rejected+=1
+        series.append({"start":iso(t-timedelta(hours=1)),"rain_mm":v,"quality_index":None})
+    if negative:print("ERA5_NEGATIVE_QC",len(negative),"min_mm",min(negative),"clamped",clamped,"rejected",rejected,flush=True)
+    return {"source":"ERA5-Land","grid":tuple(metadata["grid"]),"version":metadata["revision"],"snapshot_id":metadata["revision"],"interval_minutes":60,"timestamp_convention":"start","series":series,"negative_qc":{"clamped":clamped,"rejected":rejected,"minimum_mm":min(negative) if negative else None}}
 
 def label_from_series(issue,horizon,series,available_at,provenance_receipt,raw_sha256,supersedes=None):
     """Pure conversion; availability must come from an independently verified receipt."""
