@@ -178,13 +178,13 @@
       "id": "B06",
       "status": "DOING",
       "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249302339",
-      "blocker": "Label revision and basic paired metrics implemented, 10 tests passed; exact episodes/score, coverage and further tests pending"
+      "blocker": "Frozen episode grouping and score weights implemented; CI, historical parity, macro/micro and schema integration pending"
     },
     {
       "id": "B07",
       "status": "DOING",
       "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249302339",
-      "blocker": "Label revision and basic paired metrics implemented, 10 tests passed; exact episodes/score, coverage and further tests pending"
+      "blocker": "Frozen episode grouping and score weights implemented; CI, historical parity, macro/micro and schema integration pending"
     },
     {
       "id": "B08",
