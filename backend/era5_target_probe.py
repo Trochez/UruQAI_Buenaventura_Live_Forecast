@@ -57,7 +57,10 @@ def main():
     try:
         ds=xr.open_zarr(URL,consolidated=True,storage_options={"headers":headers},chunks=None)
         print("ERA5_DATASET",json.dumps({"variables":list(ds.data_vars),"coordinates":list(ds.coords),"sizes":dict(ds.sizes)}),flush=True)
-        p=ds["total_precipitation"]
+        # ARCO uses the ECMWF short name tp; authenticated metadata identifies it as Total precipitation in m.
+        p=ds["tp"]
+        if p.attrs.get("long_name")!="Total precipitation" or tuple(p.dims)!=("time","latitude","longitude"):
+            raise ValueError("unexpected precipitation metadata")
         if p.attrs.get("units") not in ("m","m of water equivalent"):raise ValueError("unit mismatch")
         lon=CANDIDATE[1] if float(ds.longitude.min())<0 else CANDIDATE[1]%360
         selected=p.sel(latitude=CANDIDATE[0],longitude=lon,method="nearest").sel(time=slice(START[:-1],END[:-1]))
