@@ -13,3 +13,5 @@ test('real snapshot, no fabricated forecast, navigation and keyboard',async({pag
  await page.getByRole('button',{name:'Change language / Cambiar idioma'}).click();await expect(page.getByRole('heading',{name:'Methodology and sources'})).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
 });
+
+test('historical replay displays actual 24/48/72h outcomes separately',async({page})=>{await page.goto('./');await page.getByRole('button',{name:'Simulación histórica'}).click();await expect(page.getByRole('heading',{name:'Simulación histórica V8.8-F'})).toBeVisible();await expect(page.getByText(/RETROSPECTIVO/)).toBeVisible();await expect(page.getByText('ERA5-Land acumulado:',{exact:false})).toHaveCount(3);await expect(page.getByText('ATQCE',{exact:true})).toHaveCount(3);await page.getByLabel('Emisión histórica').selectOption({index:0});await expect(page.getByText('LightGBM',{exact:true})).toHaveCount(3);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();});
