@@ -1,0 +1,37 @@
+name: Inspect original trainable model contracts
+on:
+  push:
+    branches: ['implementation/original-refit-discovery-v1']
+    paths: ['.github/workflows/refit-discovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065b
+        with:
+          python-version: '3.13.5'
+      - name: Inspect verified source and training symbols only
+        run: |
+          python - <<'PY'
+          from backend.archive import verified_release,ROOT,CONFIG
+          import zipfile,ast
+          verified_release()
+          with zipfile.ZipFile(ROOT/CONFIG['archive']) as z:
+              for name in z.namelist():
+                  if not name.endswith('.py'):continue
+                  raw=z.read(name).decode('utf-8')
+                  try: tree=ast.parse(raw)
+                  except SyntaxError:continue
+                  print('SOURCE',name,len(raw),'FUNCTIONS',[(n.name,n.lineno) for n in ast.walk(tree) if isinstance(n,(ast.FunctionDef,ast.ClassDef))])
+                  if name.startswith('release/') and (name.endswith('/inference.py') or name.endswith('/core.py')):
+                      for n in tree.body:
+                          if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and any(k in n.name.lower() for k in ('fit','train','feature','design','predict','transform','quantum','hybrid','build','matrix')):
+                              print('SOURCE_FUNCTION',name,n.name,ast.get_source_segment(raw,n)[:10000])
+          PY
