@@ -11,6 +11,7 @@ from .metrics import evaluate_common,aggregate_horizons
 from .evaluation import csv_bytes,PRED_FIELDS,LABEL_FIELDS
 from .qualification_audit import audit_all
 from .historical_replay import build_replay
+from .rolling_forecast import latest as rolling_latest
 from .ingestion.qualify import atomic_append
 
 MAX_SNAPSHOT=50_000_000
@@ -48,7 +49,7 @@ def build(root,out,data_commit,as_of,config=None):
     replay=build_replay()
     replay_path=put("historical_replay.json",replay)
     latest=envs[-1] if envs else None
-    latest_path=put("latest.json",{"issue":latest["issue"] if latest else None,"predictions":latest["predictions"] if latest else [],"status":"AVAILABLE" if latest else "NO_PROSPECTIVE_FORECASTS","cohort_id":cohort})
+    latest_path=put("latest.json",{"issue":latest["issue"] if latest else None,"predictions":latest["predictions"] if latest else [],"status":"AVAILABLE" if latest else "NO_PROSPECTIVE_FORECASTS","cohort_id":cohort,"rolling":rolling_latest(root,as_of)})
     all_labels={s:labels_as_of(root,as_of,s) for s in SOURCES}
     index=[];groups={}
     for e in envs:groups.setdefault(e["issue"]["issue_time"][:7],[]).append(e)

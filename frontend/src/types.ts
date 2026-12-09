@@ -5,7 +5,7 @@ export type { IssueRecord as Issue } from './generated/issue';
 import type { IssueRecord as Issue } from './generated/issue';
 export type Envelope={issue:Issue;predictions:Prediction[]};
 export type { SnapshotRecord as Manifest } from './generated/snapshot';
-export type Latest={issue:Issue|null;predictions:Prediction[];status:string;cohort_id:string};
+export type Latest={rolling?:Rolling|null;issue:Issue|null;predictions:Prediction[];status:string;cohort_id:string};
 export type { HealthRecord as Health } from './generated/health';
 import type { EvaluationRecord } from './generated/evaluation';
 export type Metric=EvaluationRecord;
@@ -16,3 +16,5 @@ export type Methodology={release:string;scientific_status:string;registration_st
 
 export type ReplayRow={model:Model;horizon:number;p:number;alert:boolean;warmup:boolean;rain_mm:number;event:boolean;valid_end:string};
 export type Replay={kind:string;source:string;release:string;issue_count:number;prediction_count:number;label_count:number;start:string;end:string;issues:{issue_time:string;predictions:ReplayRow[]}[];metrics:{model:Model;horizon:number;n_evaluated:number;precision:number|null;recall_issue:number|null;recall_episode:number|null;AP:number|null;Brier:number|null;score:number|null;tp:number;fp:number;fn:number;tn:number}[];evidence:string;warning:string};
+
+export type Rolling={origin:string;recorded_at:string;valid_start:string;amounts:{horizon:number;valid_end:string;ecmwf_mm:number;rolling_lightgbm_mm:number|null;rolling_quantum_kernel_mm:number|null}[];training:{status:string;hours:number;source:string;start?:string;end?:string;lag_hours?:number;reason?:string;holdout?:{hours:number;lightgbm_mae_mm:number;hybrid_mae_mm:number}};frozen_preview:{status:string;issue_time?:string;rows:{model:Model;horizon:number;p:number;alert:boolean;warmup:boolean;valid_end:string}[]};workflow_url:string;scientific_status:string;qualified_prospective:boolean};
