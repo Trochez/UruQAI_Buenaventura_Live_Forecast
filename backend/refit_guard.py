@@ -9,6 +9,9 @@ from .refit_dataset import collect,partition
 from .ingestion.qualify import atomic_append
 
 def run(root,as_of):
+    from .model_lifecycle import state
+    if state(root,as_of)['challenger']:
+        print('REFIT_STATUS SHADOW_ALREADY_PENDING');return {'status':'SHADOW_ALREADY_PENDING','promotion':False}
     samples=collect(root,as_of);train,val=partition(samples)
     if not train:
         report={"status":"INSUFFICIENT_CLOSED_REAL_DATA","available_complete_issues":len(samples),"required_train":240,"required_validation":120,"promotion":False}
@@ -25,7 +28,7 @@ def run(root,as_of):
         out=p/"candidate";out.mkdir()
         subprocess.run([sys.executable,str(ROOT/"backend/refit_original_worker.py"),str(release),str(inp),str(out)],cwd=release,env={**os.environ,**PORTABLE_ENV},check=True,timeout=2400)
         report=json.loads((out/"report.json").read_bytes())
-        report.update({"as_of":as_of,"archive_sha256":CONFIG["archive_sha256"],"dataset_sha256":dataset_sha,"promotion":False,"code_sha":os.environ.get("GITHUB_SHA","local")})
+        report.update({"as_of":as_of,"ready_at":iso(datetime.now(timezone.utc)),"archive_sha256":CONFIG["archive_sha256"],"dataset_sha256":dataset_sha,"promotion":False,"code_sha":os.environ.get("GITHUB_SHA","local")})
         artifact=out/"models.joblib"
         if report["status"]=="SHADOW_CANDIDATE":
             raw=artifact.read_bytes()
