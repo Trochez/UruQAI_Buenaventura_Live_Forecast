@@ -1,0 +1,3 @@
+# Functional historical mode (not GO_CAPTURE)
+
+The public snapshot reads all 20,985 actual frozen predictions and 4,197 labels from the verified archive. CI reproduces the frozen engine, and authenticated ERA5-Land parity run 48263666526 retrieved 8,761 actual hours and matched every accumulation and binary label (maximum error 3.1909168e-6 mm). This is development A, used for fitting V8.8-F. No historical row is written into the prospective ledger; no fake recorded_at or publication_verified. Replay can demonstrate all three completed horizons now. Separate prospective panel remains empty until genuine capture. No opening C/D, no scientific GO or final original platform GO from replay.

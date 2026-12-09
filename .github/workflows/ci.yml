@@ -63,4 +63,5 @@ jobs:
           python -c "import pandas as pd; x=pd.read_csv('demo.csv'); assert len(x)==20985; print('INFERENCE_ROWS',len(x))"
 
       - run: python -m backend.parity_checks
+      - run: python -m backend.causality_checks
 

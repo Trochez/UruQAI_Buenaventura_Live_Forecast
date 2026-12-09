@@ -1,12 +1,18 @@
-export type Model='hybrid'|'classical'|'lightgbm'|'lightgbm_pca'|'ablation';
-export type Prediction={model:Model;horizon:24|48|72;issue_time:string;valid_start:string;valid_end:string;p:number;alert:boolean;warmup:boolean;recorded_at:string;release_sha256:string;provenance_receipt:string};
-export type Issue={issue_time:string;recorded_at:string;warmup:boolean;source_receipt_ids:string[];release_sha256:string};
+import type { PredictionRecord } from './generated/prediction';
+export type Model=PredictionRecord['model'];
+export type Prediction=PredictionRecord;
+export type { IssueRecord as Issue } from './generated/issue';
+import type { IssueRecord as Issue } from './generated/issue';
 export type Envelope={issue:Issue;predictions:Prediction[]};
-export type Manifest={schema_version:1;snapshot_id:string;generated_at:string;data_commit:string;latest:string;history_index:string;metrics:string;events:string;health:string;methodology:string;checksums:Record<string,string>};
+export type { SnapshotRecord as Manifest } from './generated/snapshot';
 export type Latest={issue:Issue|null;predictions:Prediction[];status:string;cohort_id:string};
-export type Health={generated_at:string;last_success_at:string|null;expected_issue:string|null;last_label_at:string|null;missing_reason:string|null;model_hashes:Record<string,string>;source_status:Record<string,string>;schedule_lag:number|null;data_size:number;workflow_url:string|null;deployment_status:string};
-export type Metric={model:Model;horizon:number;n_eligible:number;n_evaluated:number;n_positive:number;n_episodes:number;coverage:number|null;precision:number|null;recall_issue:number|null;recall_episode:number|null;AP:number|null;Brier:number|null;score:number|null;tp:number;fp:number;tn:number;fn:number;false_groups:number;false_duration:number|null;status:string};
-export type Metrics={historical:{cohort:string;reference:string;alternative:string;source:string;issues_per_horizon:number;predictions_per_model:number;rows:{metric:string;reference:number;alternative:number}[];evidence:string};prospective:{source:string;window:string;warmup:boolean;rows:Metric[]}[];scientific_status:string};
+export type { HealthRecord as Health } from './generated/health';
+import type { EvaluationRecord } from './generated/evaluation';
+export type Metric=EvaluationRecord;
+export type Metrics={historical_replay:string;historical:{cohort:string;reference:string;alternative:string;source:string;issues_per_horizon:number;predictions_per_model:number;rows:{metric:string;reference:number;alternative:number}[];evidence:string};prospective:{source:string;window:string;warmup:boolean;rows:Metric[]}[];scientific_status:string};
 export type History={issues:number;shards:{month:string;path:string;issues:number}[];ledger_csv:string;labels_csv:string};
 export type Events={issues:{issue_time:string;alerts:{model:Model;horizon:number}[];warmup:boolean}[];qualification:{issue_time:string;workflow_url:string;receipt_ids:string[]}[]};
 export type Methodology={release:string;scientific_status:string;registration_status:string;models:Record<Model,string>;threshold_mm:Record<string,number>;sources:{name:string;url:string}[];license_url:string;protocol_url:string;limitations:string[]};
+
+export type ReplayRow={model:Model;horizon:number;p:number;alert:boolean;warmup:boolean;rain_mm:number;event:boolean;valid_end:string};
+export type Replay={kind:string;source:string;release:string;issue_count:number;prediction_count:number;label_count:number;start:string;end:string;issues:{issue_time:string;predictions:ReplayRow[]}[];metrics:{model:Model;horizon:number;n_evaluated:number;precision:number|null;recall_issue:number|null;recall_episode:number|null;AP:number|null;Brier:number|null;score:number|null;tp:number;fp:number;fn:number;tn:number}[];evidence:string;warning:string};

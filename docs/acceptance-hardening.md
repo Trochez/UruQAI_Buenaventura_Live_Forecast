@@ -1,0 +1,3 @@
+# Acceptance hardening
+
+New read-only public HTTPS smoke verifies anonymous endpoint, snapshot manifest and all referenced hashes, no fabricated forecast when empty. Historical A gap/restart causal test runs only in temporary directories with archived publication flags remaining false. Tampered archive test ensures rejection before extraction. These are engineering tests, not forecast qualification, real emission or scientific certification.

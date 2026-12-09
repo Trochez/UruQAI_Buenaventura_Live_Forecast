@@ -1,7 +1,7 @@
 name: Dashboard build and browser tests
 on:
   push:
-    branches: ["implementation/public-dashboard-v1", main]
+    branches: ["implementation/public-dashboard-v1", "implementation/acceptance-hardening-v1", main]
   pull_request:
     paths: ["frontend/**", "backend/publish.py", "tests/test_publish.py", ".github/workflows/dashboard.yml"]
 permissions:

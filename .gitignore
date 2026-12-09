@@ -9,3 +9,5 @@ node_modules/
 frontend/dist/
 .runtime/
 .coverage
+
+frontend/src/generated/
