@@ -1,0 +1,7 @@
+"""Frozen CPU execution environment qualified on Intel and AMD; no model changes."""
+PORTABLE_ENV={
+    "OMP_NUM_THREADS":"1","MKL_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1",
+    "NUMEXPR_NUM_THREADS":"1","PYTHONHASHSEED":"0","ATEN_CPU_CAPABILITY":"default",
+    "MKL_CBWR":"COMPATIBLE","MKL_ENABLE_INSTRUCTIONS":"SSE4_2","OPENBLAS_CORETYPE":"Nehalem",
+    "ONEDNN_MAX_CPU_ISA":"SSE41","DNNL_MAX_CPU_ISA":"SSE41",
+}
