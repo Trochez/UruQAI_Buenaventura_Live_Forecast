@@ -64,14 +64,14 @@
       "id": "M05",
       "status": "DOING",
       "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48252820913",
-      "blocker": "Frozen wrapper isolates historical A; tamper test and true prospective input tests pending",
+      "blocker": "Archive tamper and causal gap/restart regression added; acceptance CI pending.",
       "note": "Numerical reproducibility still open: 48254455532 and 48254808361 failed cross-run archive smoke tolerance, no alert mismatches. Runtime experiment isolated."
     },
     {
       "id": "M06",
       "status": "DOING",
       "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48256564781",
-      "blocker": "Portable 112-prefix exact on Intel/AMD; restart/gap/cooldown acceptance pending",
+      "blocker": "Archive tamper and causal gap/restart regression added; acceptance CI pending.",
       "note": "Numerical reproducibility still open: 48254455532 and 48254808361 failed cross-run archive smoke tolerance, no alert mismatches. Runtime experiment isolated."
     },
     {
@@ -123,9 +123,9 @@
     },
     {
       "id": "D07",
-      "status": "BLOCKED",
-      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48261668237",
-      "blocker": "Official ARCO HTTP 401; free CDS_API_KEY not configured. Exact candidate grid/window parity still required."
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48263454964",
+      "blocker": "CDS auth HTTP 200; ARCO variable tp recovered. Target equivalence and label writer pending."
     },
     {
       "id": "D08",
@@ -149,7 +149,7 @@
       "id": "B01",
       "status": "DOING",
       "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249010294",
-      "blocker": "7 draft schemas and Python validator, TS generation/runtime integration pending"
+      "blocker": "JSON Schema Python validator + TS generation implemented; locked build acceptance pending."
     },
     {
       "id": "B02",
@@ -255,9 +255,9 @@
     },
     {
       "id": "O04",
-      "status": "BLOCKED",
-      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48261737171",
-      "blocker": "Pages build passed; deployment API 404, owner must enable Settings > Pages > GitHub Actions."
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48263612040",
+      "blocker": "Pages deployed and anonymous HTTPS/hash check passed; rollback and live UI pending."
     },
     {
       "id": "O05",
