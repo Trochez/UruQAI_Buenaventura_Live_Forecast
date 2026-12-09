@@ -20,3 +20,20 @@ def test_pairing_requires_same_record_and_closed_label():
     o["published_version"]=v
     assert published_rows(o)[0]["p"]==.8
     assert all(x["baseline"]["n_evaluated"]==0 for x in compare({t:o},labels,FROZEN,v,"2026-12-09T09:00:00Z"))
+
+
+def test_gate_positive_and_negative_cases(monkeypatch):
+    from backend import model_lifecycle as m
+    monkeypatch.setattr(m,'MIN_PAIRS',12);monkeypatch.setattr(m,'MIN_EVENTS',2)
+    v='a'*64;start=utc('2026-01-01T00:00:00Z');first={};labels={}
+    for i in range(12):
+        t=start+timedelta(hours=6*i);ts=iso(t);y=i%2==0
+        def rows(p):return [{'model':model,'horizon':h,'p':p,'alert':y,'warmup':False,'valid_end':iso(t+timedelta(hours=h))} for model in MODELS for h in HORIZONS]
+        first[ts]={'valid_start':ts,'recorded_at':iso(t-timedelta(hours=1)),'frozen_preview':{'rows':rows(.6 if y else .4)},'variants':{v:{'version':v,'ready_at':'2025-12-01T00:00:00Z','rows':rows(.9 if y else .1)}}}
+        for h in HORIZONS:labels[ts,h]={'y':y,'available_at':iso(t+timedelta(days=8))}
+    rs=m.compare(first,labels,FROZEN,v,'2025-12-01T00:00:00Z')
+    assert all(x['adequate'] and x['no_degradation'] and x['improved'] for x in rs)
+    for o in first.values():
+        for p in o['variants'][v]['rows']:p['p']=1-p['p']
+    rs=m.compare(first,labels,FROZEN,v,'2025-12-01T00:00:00Z')
+    assert all(x['adequate'] and not x['no_degradation'] for x in rs)

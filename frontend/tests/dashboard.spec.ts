@@ -36,6 +36,7 @@ test('alert rendering for both original models and hidden controls (isolated bro
  test.skip(!latest.rolling,'requires actual rolling schema');
  const fixture=structuredClone(latest);
  for(const p of fixture.rolling.frozen_preview.rows)p.alert=(p.model==='hybrid'&&p.horizon===24)||(p.model==='lightgbm'&&p.horizon===48)||(p.model==='ablation'&&p.horizon===72);
+ if(fixture.rolling.published_rows)fixture.rolling.published_rows=fixture.rolling.frozen_preview.rows;
  const payload=JSON.stringify(fixture),manifest=structuredClone(m);
  manifest.checksums[m.latest]=createHash('sha256').update(payload).digest('hex');
  await page.route('**/data/manifest.json',route=>route.fulfill({json:manifest}));
