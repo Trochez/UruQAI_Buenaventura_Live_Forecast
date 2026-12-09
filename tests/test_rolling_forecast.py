@@ -17,7 +17,7 @@ def test_workflow_pattern_and_persistence(tmp_path,monkeypatch):
     import json
     t=mod.iso(datetime.now(timezone.utc)+timedelta(hours=2))
     p={"issue_time":t,"rows":[]}
-    monkeypatch.setattr(mod,"frozen_preview",lambda now:(p,[],[]))
+    monkeypatch.setattr(mod,"frozen_preview",lambda now,root=None:(p,[],[]))
     monkeypatch.setattr(mod,"observation_context",lambda now,raws:{"status":"UNAVAILABLE","hours":0})
     result=mod.run(tmp_path,datetime.now(timezone.utc),"https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/1")
     path=next(tmp_path.glob("rolling/*/*/*.json"))
