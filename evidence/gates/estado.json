@@ -55,8 +55,8 @@
     {
       "id": "M04",
       "status": "DOING",
-      "evidence": null,
-      "blocker": "Recover original calendar and raw formulas from archived acquisition scripts"
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48253896326",
+      "blocker": "Calendar exact across all A; raw/base parity and leap day tests in CI"
     },
     {
       "id": "M05",
@@ -85,33 +85,33 @@
     },
     {
       "id": "D02",
-      "status": "TODO",
-      "evidence": null,
-      "blocker": null
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48253896326",
+      "blocker": "ECMWF parser and explicit-run GET passed real probe; durable raw/receipt integration pending"
     },
     {
       "id": "D03",
-      "status": "TODO",
-      "evidence": null,
-      "blocker": null
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48253896326",
+      "blocker": "GEFS parser and exact run request passed real probe, 31 members; durable raw receipt integration pending"
     },
     {
       "id": "D04",
-      "status": "TODO",
-      "evidence": null,
-      "blocker": null
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48253896326",
+      "blocker": "Exact transforms implemented; all A raw parity CI pending"
     },
     {
       "id": "D05",
-      "status": "TODO",
-      "evidence": null,
-      "blocker": null
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48253896326",
+      "blocker": "16 unit tests pass; full parity and additional cases pending"
     },
     {
       "id": "D06",
-      "status": "TODO",
-      "evidence": null,
-      "blocker": null
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48253896326",
+      "blocker": "One real read-only probe passed; no raw persistence; four qualified cycles and rights/limits pending"
     },
     {
       "id": "D07",

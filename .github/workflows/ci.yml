@@ -19,6 +19,7 @@ jobs:
       - run: python -m backend.archive
       - run: python -m backend.inspect_release
       - run: python -m backend.inspect_calendar
+      - run: python -m backend.source_parity
       - run: python -m pytest -q
   parity:
     if: github.event_name != 'pull_request'
