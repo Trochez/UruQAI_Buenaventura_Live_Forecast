@@ -44,6 +44,10 @@ def main():
             metadata=response.read(2*1024*1024+1)
             if len(metadata)>2*1024*1024:raise ValueError("metadata size limit")
             print("ERA5_METADATA_HTTP",response.status,"sha256",sha(metadata),"authenticated",bool(key),flush=True)
+            md=json.loads(metadata)["metadata"]
+            for name,attrs in sorted(md.items()):
+                if name.endswith("/.zattrs"):
+                    print("ERA5_ARRAY_METADATA",json.dumps({"path":name,"dimensions":attrs.get("_ARRAY_DIMENSIONS"),"units":attrs.get("units"),"standard_name":attrs.get("standard_name"),"long_name":attrs.get("long_name")}),flush=True)
     except urllib.error.HTTPError as e:
         print("BLOCKED_ERA5_ACCESS",e.code,"CDS_API_KEY_CONFIGURED",bool(key),flush=True);return 2
     except (urllib.error.URLError,TimeoutError,ValueError) as e:
@@ -52,6 +56,7 @@ def main():
     import pandas as pd
     try:
         ds=xr.open_zarr(URL,consolidated=True,storage_options={"headers":headers},chunks=None)
+        print("ERA5_DATASET",json.dumps({"variables":list(ds.data_vars),"coordinates":list(ds.coords),"sizes":dict(ds.sizes)}),flush=True)
         p=ds["total_precipitation"]
         if p.attrs.get("units") not in ("m","m of water equivalent"):raise ValueError("unit mismatch")
         lon=CANDIDATE[1] if float(ds.longitude.min())<0 else CANDIDATE[1]%360
@@ -62,6 +67,9 @@ def main():
         arr=selected.load()
         values={pd.Timestamp(t).tz_localize("UTC").to_pydatetime():float(v)*1000 for t,v in zip(arr.time.values,arr.values,strict=True)}
         if len(values)!=selected.size:raise ValueError("duplicate time")
+    except KeyError as e:
+        missing=str(e.args[0]) if e.args else ""
+        print("BLOCKED_ERA5_READ","KeyError",missing if missing in ("total_precipitation","latitude","longitude","time","metadata") else "[unlisted key]",flush=True);return 2
     except Exception as e:
         print("BLOCKED_ERA5_READ",type(e).__name__,flush=True);return 2
     with zipfile.ZipFile(ROOT/CONFIG["archive"]) as z:
