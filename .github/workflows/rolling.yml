@@ -1,11 +1,11 @@
-name: Updated rolling 96h forecast
+name: Updated accumulated-context forecast
 on:
   workflow_dispatch:
   schedule:
     - cron: '12 0,6,12,18 * * *'
   push:
-    branches: ['main','implementation/rolling-live-dark-v1']
-    paths: ['backend/rolling_forecast.py','.github/workflows/rolling.yml','frontend/src/style.css','frontend/src/main.tsx']
+    branches: ['implementation/rolling-live-dark-v1']
+    paths: ['backend/rolling_forecast.py','.github/workflows/rolling.yml']
 permissions:
   contents: read
 concurrency:
@@ -75,5 +75,4 @@ jobs:
       pages: write
       id-token: write
     uses: ./.github/workflows/deploy.yml
-    with:
-      data_commit: ${{ needs.capture.outputs.data_commit }}
+    # Build from the latest data tip; explicit historical rollback remains manual.
