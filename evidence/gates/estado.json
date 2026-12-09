@@ -123,15 +123,15 @@
     },
     {
       "id": "D07",
-      "status": "TODO",
-      "evidence": null,
-      "blocker": null
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48259854524",
+      "blocker": "ERA5-Land parser implemented; target equivalence, access and receipt writer pending"
     },
     {
       "id": "D08",
-      "status": "TODO",
-      "evidence": null,
-      "blocker": null
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48259854524",
+      "blocker": "17,664 half-hours historical parity; live receipt/QC/revision writer pending"
     },
     {
       "id": "D09",
@@ -141,9 +141,9 @@
     },
     {
       "id": "D10",
-      "status": "TODO",
-      "evidence": null,
-      "blocker": null
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48259854524",
+      "blocker": "Threshold and observation tests pass; revisions and real qualification pending"
     },
     {
       "id": "B01",
@@ -195,45 +195,45 @@
     },
     {
       "id": "B09",
-      "status": "TODO",
-      "evidence": null,
-      "blocker": null
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48260858496",
+      "blocker": "Hashed snapshot built from actual data commit; persistent snapshot/rollback pending"
     },
     {
       "id": "F01",
-      "status": "TODO",
-      "evidence": null,
-      "blocker": null
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48260858496",
+      "blocker": "React/Vite/TS/ECharts built and lock captured; generated schema types pending"
     },
     {
       "id": "F02",
-      "status": "TODO",
-      "evidence": null,
-      "blocker": null
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48260858496",
+      "blocker": "Live panel empty state tested; real forecast state pending"
     },
     {
       "id": "F03",
-      "status": "TODO",
-      "evidence": null,
-      "blocker": null
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48260858496",
+      "blocker": "Historical/prospective filters implemented; full acceptance pending"
     },
     {
       "id": "F04",
-      "status": "TODO",
-      "evidence": null,
-      "blocker": null
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48260858496",
+      "blocker": "History, CSV and receipts implemented; actual forecasts pending"
     },
     {
       "id": "F05",
-      "status": "TODO",
-      "evidence": null,
-      "blocker": null
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48260858496",
+      "blocker": "Health and bilingual methodology implemented; accessibility acceptance pending"
     },
     {
       "id": "F06",
-      "status": "TODO",
-      "evidence": null,
-      "blocker": null
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48260858496",
+      "blocker": "Playwright 360/1440 passed; keyboard/stale/nonempty cases pending"
     },
     {
       "id": "O01",
@@ -255,9 +255,9 @@
     },
     {
       "id": "O04",
-      "status": "TODO",
-      "evidence": null,
-      "blocker": null
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48260858496",
+      "blocker": "Pages workflow implemented; public HTTPS test pending"
     },
     {
       "id": "O05",
