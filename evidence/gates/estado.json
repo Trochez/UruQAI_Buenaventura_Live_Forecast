@@ -40,45 +40,48 @@
     },
     {
       "id": "M02",
-      "status": "DOING",
-      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249302339",
-      "blocker": "20,985 rows and repeat exact on runner; explicit 17 count and smoke_A comparison pending"
+      "status": "PASS",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48252820913",
+      "blocker": null,
+      "note": "17 objects; all 20985 probabilities and alerts match archived smoke"
     },
     {
       "id": "M03",
-      "status": "DOING",
-      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249302339",
-      "blocker": "4,200 replay verified; independent 6,300-row audit pending"
+      "status": "PASS",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48252820913",
+      "blocker": null,
+      "note": "4200 exact decision replay; independent 6300 predictions and 9 groups recalculated"
     },
     {
       "id": "M04",
-      "status": "TODO",
+      "status": "DOING",
       "evidence": null,
-      "blocker": null
+      "blocker": "Recover original calendar and raw formulas from archived acquisition scripts"
     },
     {
       "id": "M05",
       "status": "DOING",
-      "evidence": null,
-      "blocker": "Contract primitives only"
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48252820913",
+      "blocker": "Frozen wrapper isolates historical A; tamper test and true prospective input tests pending"
     },
     {
       "id": "M06",
       "status": "DOING",
-      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249302339",
-      "blocker": "120/701/1100 prefix tests verified; restart/gap/cooldown tests pending"
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48252820913",
+      "blocker": "Original prefix tests plus smoke comparison 112/712/1399 pass; restart/gap/cooldown pending"
     },
     {
       "id": "M07",
-      "status": "TODO",
-      "evidence": null,
-      "blocker": null
+      "status": "PASS",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48252820913",
+      "blocker": null,
+      "note": "112/712/1399 issues 3.35/3.85/4.58 sec; RSS 465076/505484/551344 KiB; full prefix strategy; monitor CPU before 30 min cap"
     },
     {
       "id": "D01",
-      "status": "TODO",
+      "status": "DOING",
       "evidence": null,
-      "blocker": null
+      "blocker": "Recover original calendar and raw formulas from archived acquisition scripts"
     },
     {
       "id": "D02",
