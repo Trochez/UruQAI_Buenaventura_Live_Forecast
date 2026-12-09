@@ -1,0 +1,3 @@
+# Runtime incident
+
+Run 48255206767: parity failed 1.6396942370544565e-7 vs 1e-7, no alert/warmup mismatches. Run 48256217035: Intel Xeon 6975P-C failed 2.8246830352518515e-7, ablation/72; hybrid/72 1.688935508115108e-7; hybrid/48 1.6661081253532828e-7. Run 48256217143: AMD EPYC 7763 and 9V74, all 20,985 rows direct and wrapper exact (scalar direct max 2.22e-16). No evidence of CSV-driven differences > tolerance on AMD. Next test portable CPU profile including 112 prefix, with original frozen source unchanged. Diagnostic success does not equal acceptance. No tolerance increase, no paid runner, no re-training. Production capture stays fail-closed pending G1.

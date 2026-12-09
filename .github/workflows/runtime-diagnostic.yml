@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        replica: [1, 2]
+        replica: [1, 2, 3]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -22,3 +22,5 @@ jobs:
       - run: python -m pip install -c requirements-model-constraints.txt torch==2.10.0+cpu --index-url https://download.pytorch.org/whl/cpu
       - run: python -m pip check
       - run: python -m backend.runtime_diagnostic
+        env:
+          DIAG_INSPECT: '1'
