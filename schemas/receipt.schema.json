@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UruQAI receipt V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "receipt_id",
+    "provider",
+    "product",
+    "run_time",
+    "issue_time",
+    "selected_lat",
+    "selected_lon",
+    "request_hash",
+    "original_sha256",
+    "bytes",
+    "first_seen_at",
+    "fetched_at",
+    "provider_published_at",
+    "publication_verified",
+    "snapshot_id",
+    "status",
+    "evidence_uri"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "receipt_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1
+    },
+    "product": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "issue_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "selected_lat": {
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "selected_lon": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "request_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "original_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "first_seen_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "fetched_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "provider_published_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "publication_verified": {
+      "type": "boolean"
+    },
+    "snapshot_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "valid",
+        "missing",
+        "stale",
+        "failed"
+      ]
+    },
+    "evidence_uri": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

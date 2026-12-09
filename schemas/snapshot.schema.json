@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UruQAI snapshot V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "generated_at",
+    "data_commit",
+    "latest",
+    "history_index",
+    "metrics",
+    "events",
+    "health",
+    "methodology",
+    "checksums"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "snapshot_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "data_commit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "latest": {
+      "type": "string",
+      "minLength": 1
+    },
+    "history_index": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metrics": {
+      "type": "string",
+      "minLength": 1
+    },
+    "events": {
+      "type": "string",
+      "minLength": 1
+    },
+    "health": {
+      "type": "string",
+      "minLength": 1
+    },
+    "methodology": {
+      "type": "string",
+      "minLength": 1
+    },
+    "checksums": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    }
+  }
+}

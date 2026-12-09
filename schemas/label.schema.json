@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UruQAI label V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "issue_time",
+    "horizon",
+    "source",
+    "source_revision",
+    "rain_mm",
+    "available_at",
+    "grid_station_id",
+    "interval_start",
+    "interval_end",
+    "quality_status",
+    "provenance_receipt",
+    "y",
+    "certification",
+    "supersedes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "issue_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "horizon": {
+      "enum": [
+        24,
+        48,
+        72
+      ]
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rain_mm": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "available_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "grid_station_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "interval_start": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "interval_end": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "quality_status": {
+      "enum": [
+        "valid",
+        "missing",
+        "rejected",
+        "pending"
+      ]
+    },
+    "provenance_receipt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "y": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "certification": {
+      "enum": [
+        "proxy",
+        "ground"
+      ]
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

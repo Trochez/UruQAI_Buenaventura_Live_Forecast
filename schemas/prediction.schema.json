@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UruQAI prediction V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "prediction_id",
+    "issue_id",
+    "model",
+    "horizon",
+    "issue_time",
+    "valid_start",
+    "valid_end",
+    "p",
+    "alert",
+    "warmup",
+    "threshold_policy_id",
+    "recorded_at",
+    "release_sha256",
+    "provenance_receipt",
+    "origin"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "prediction_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "issue_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "model": {
+      "enum": [
+        "hybrid",
+        "classical",
+        "lightgbm",
+        "lightgbm_pca",
+        "ablation"
+      ]
+    },
+    "horizon": {
+      "enum": [
+        24,
+        48,
+        72
+      ]
+    },
+    "issue_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "valid_start": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "valid_end": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "p": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "alert": {
+      "type": "boolean"
+    },
+    "warmup": {
+      "type": "boolean"
+    },
+    "threshold_policy_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "release_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "provenance_receipt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "origin": {
+      "const": "prospective"
+    }
+  }
+}

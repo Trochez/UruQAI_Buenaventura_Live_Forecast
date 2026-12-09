@@ -30,7 +30,7 @@
       "id": "A05",
       "status": "DOING",
       "evidence": null,
-      "blocker": "Layout partial"
+      "blocker": "Code branch and empty data branch created; layout/rules and README integration pending"
     },
     {
       "id": "M01",
@@ -41,14 +41,14 @@
     {
       "id": "M02",
       "status": "DOING",
-      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249010294",
-      "blocker": "Parity job running; not yet certified"
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249302339",
+      "blocker": "20,985 rows and repeat exact on runner; explicit 17 count and smoke_A comparison pending"
     },
     {
       "id": "M03",
       "status": "DOING",
-      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249010294",
-      "blocker": "Parity job running; not yet certified"
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249302339",
+      "blocker": "4,200 replay verified; independent 6,300-row audit pending"
     },
     {
       "id": "M04",
@@ -64,9 +64,9 @@
     },
     {
       "id": "M06",
-      "status": "TODO",
-      "evidence": null,
-      "blocker": null
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249302339",
+      "blocker": "120/701/1100 prefix tests verified; restart/gap/cooldown tests pending"
     },
     {
       "id": "M07",
@@ -138,7 +138,7 @@
       "id": "B01",
       "status": "DOING",
       "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249010294",
-      "blocker": "Python primitives only; schemas and TS pending; 7 foundation tests passed"
+      "blocker": "7 draft schemas and Python validator, TS generation/runtime integration pending"
     },
     {
       "id": "B02",
@@ -160,21 +160,21 @@
     },
     {
       "id": "B05",
-      "status": "TODO",
-      "evidence": null,
-      "blocker": null
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249302339",
+      "blocker": "Label revision and basic paired metrics implemented, 10 tests passed; exact episodes/score, coverage and further tests pending"
     },
     {
       "id": "B06",
-      "status": "TODO",
-      "evidence": null,
-      "blocker": null
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249302339",
+      "blocker": "Label revision and basic paired metrics implemented, 10 tests passed; exact episodes/score, coverage and further tests pending"
     },
     {
       "id": "B07",
-      "status": "TODO",
-      "evidence": null,
-      "blocker": null
+      "status": "DOING",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249302339",
+      "blocker": "Label revision and basic paired metrics implemented, 10 tests passed; exact episodes/score, coverage and further tests pending"
     },
     {
       "id": "B08",
