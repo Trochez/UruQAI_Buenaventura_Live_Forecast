@@ -37,3 +37,26 @@ def test_gate_positive_and_negative_cases(monkeypatch):
         for p in o['variants'][v]['rows']:p['p']=1-p['p']
     rs=m.compare(first,labels,FROZEN,v,'2025-12-01T00:00:00Z')
     assert all(x['adequate'] and not x['no_degradation'] for x in rs)
+
+
+def test_promotion_and_rollback_persist_chain(tmp_path,monkeypatch):
+    from backend import model_lifecycle as m
+    from datetime import datetime,timezone
+    v='a'*64;ready='2026-01-01T00:00:00Z'
+    available={v:{'version':v,'ready_at':ready,'report_id':'test-only'}}
+    monkeypatch.setattr(m,'candidates',lambda *a:available)
+    monkeypatch.setattr('backend.rolling_evaluation.canonical_issues',lambda *a:([],{}))
+    monkeypatch.setattr(m,'labels_as_of',lambda *a:{})
+    old={k:0.5 for k in m.UP+m.DOWN};new=dict(old,score=.6,Brier=.4)
+    gate=[{'adequate':True,'no_degradation':True,'improved':True,'baseline':old,'challenger':new}]
+    monkeypatch.setattr(m,'compare',lambda *a:gate)
+    now=iso(datetime.now(timezone.utc))
+    assert m.decision(tmp_path,now,persist=True)['status']=='PROMOTE'
+    after=iso(datetime.now(timezone.utc)+timedelta(seconds=1))
+    assert m.state(tmp_path,after)['active']==v
+    # The frozen reference outperforms the active candidate on the same later pairs.
+    monkeypatch.setattr(m,'compare',lambda *a:gate)
+    assert m.decision(tmp_path,after,persist=True)['status']=='ROLLBACK'
+    after=iso(datetime.now(timezone.utc)+timedelta(seconds=2))
+    s=m.state(tmp_path,after)
+    assert s['active']==FROZEN and s['challenger'] is None and len(s['events'])==2

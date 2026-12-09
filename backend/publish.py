@@ -83,14 +83,14 @@ def build(root,out,data_commit,as_of,config=None):
     pooled=[];by_version=[]
     for h in HORIZONS:
         for model in ("lightgbm","hybrid"):
-            a=[(i["issue_time"],p["p"],p["alert"],p["event"]) for i in replay["issues"] for p in i["predictions"] if p["model"]==model and p["horizon"]==h and not p["warmup"]]
-            actual=[p for p in rolling_result["history"] if p["source"]=="ERA5-Land" and p["canonical"] and p["model"]==model and p["horizon"]==h and p["event"] is not None and not p["warmup"]]
+            a=[(i["issue_time"],p["p"],p["alert"],p["event"]) for i in replay["issues"] for p in i["predictions"] if p["model"]==model and p["horizon"]==h]
+            actual=[p for p in rolling_result["history"] if p["source"]=="ERA5-Land" and p["canonical"] and p["model"]==model and p["horizon"]==h and p["event"] is not None]
             b=[(p["issue_time"],p["p"],p["alert"],p["event"]) for p in actual]
             if {x[0] for x in a}&{x[0] for x in b}:raise ValueError("replay/live overlap")
-            pooled.append({"model":model,"horizon":h,"n_historical":len(a),"n_new":len(b),**episode_metrics(a+b)})
+            pooled.append({"model":model,"horizon":h,"n_historical":len(a),"n_new":len(b),"n_warmup_historical":sum(p["warmup"] for i in replay["issues"] for p in i["predictions"] if p["model"]==model and p["horizon"]==h),"n_warmup_new":sum(p["warmup"] for p in actual),**episode_metrics(a+b)})
             for version in sorted({p["release_sha256"] for p in actual}):
                 sample=[(p["issue_time"],p["p"],p["alert"],p["event"]) for p in actual if p["release_sha256"]==version]
-                by_version.append({"model":model,"horizon":h,"version":version,**episode_metrics(sample)})
+                by_version.append({"model":model,"horizon":h,"version":version,"n_warmup_new":sum(p["warmup"] for p in actual if p["release_sha256"]==version),**episode_metrics(sample)})
     rolling_summary["pooled_descriptive"]=pooled
     rolling_summary["by_version"]=by_version
     metrics_path=put("metrics.json",{"lifecycle":model_decision(root,as_of),"rolling":rolling_summary,"historical":HISTORICAL,"historical_replay":replay_path,"prospective":metrics,"scientific_status":"NO_GO","registration_status":"NOT_REGISTERED"})
