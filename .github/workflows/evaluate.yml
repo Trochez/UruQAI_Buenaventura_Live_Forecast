@@ -46,6 +46,7 @@ jobs:
           CDS_API_KEY: ${{ secrets.CDS_API_KEY }}
         run: python -m backend.ingestion.label_writer --data-dir .evaluation-data
       - run: python -m backend.daily_evaluation --data-dir .evaluation-data
+      - run: python -m backend.evolution --data-dir .evaluation-data
       - name: Commit only immutable evaluation records
         id: commit
         working-directory: .evaluation-data

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "models": [
+    "lightgbm",
+    "hybrid"
+  ],
+  "source": "ERA5-Land",
+  "mode": "shadow_recalibration",
+  "min_train": 240,
+  "min_validation": 120,
+  "min_positive_train": 20,
+  "min_positive_validation": 10,
+  "min_episodes_validation": 10,
+  "embargo_hours": 72,
+  "minimum_brier_improvement": 0.0001,
+  "maximum_logit_shift": 0.5,
+  "promotion": "manual_review_after_prospective_shadow",
+  "preserve_frozen_release": true
+}
