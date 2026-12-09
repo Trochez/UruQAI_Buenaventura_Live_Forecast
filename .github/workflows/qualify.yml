@@ -30,13 +30,34 @@ jobs:
         with:
           python-version: '3.13.5'
       - run: python -m pip install jsonschema==4.25.1
-      - name: Capture source evidence
+      - name: Read capture admission configuration
+        id: mode
+        run: |
+          enabled=$(python -c 'import json; print(str(json.load(open("config/cohort.json"))["capture_enabled"] is True).lower())')
+          echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
+      - name: Install frozen runtime when capture is authorized
+        if: steps.mode.outputs.enabled == 'true'
+        run: |
+          python -m pip install -c requirements-model-constraints.txt -r requirements-model.txt
+          python -m pip install -c requirements-model-constraints.txt torch==2.10.0+cpu --index-url https://download.pytorch.org/whl/cpu
+          python -m pip check
+      - name: Capture source evidence or authorized prospective forecast
         id: capture
         shell: bash
         run: |
           set +e
-          python -m backend.ingestion.qualify --data-dir .qualification-data
-          rc=$?
+          if [ "${{ steps.mode.outputs.enabled }}" = "true" ]; then
+            python -m backend.capture --data-dir .qualification-data
+            rc=$?
+            # Never commit a partially assembled forecast transaction.
+            if [ "$rc" != 0 ]; then
+              git -C .qualification-data reset --hard HEAD
+              git -C .qualification-data clean -fd
+            fi
+          else
+            python -m backend.ingestion.qualify --data-dir .qualification-data
+            rc=$?
+          fi
           echo "status=$rc" >> "$GITHUB_OUTPUT"
           exit 0
       - name: Commit and verify append-only source evidence
@@ -49,7 +70,7 @@ jobs:
           if git diff --cached --name-status | grep -v '^A[[:space:]]'; then
             echo "Non-append change detected"; exit 1
           fi
-          git commit -m "data: append source qualification evidence run ${GITHUB_RUN_ID}"
+          git commit -m "data: append immutable source/capture evidence run ${GITHUB_RUN_ID}"
           git push origin HEAD:refs/heads/data
           remote=$(git ls-remote origin refs/heads/data | cut -f1)
           test "$remote" = "$(git rev-parse HEAD)"

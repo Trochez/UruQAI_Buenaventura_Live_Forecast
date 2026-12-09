@@ -42,4 +42,11 @@ def read_issues(root):
     for p in sorted(Path(root).glob("issues/*/*/*.json")):
         envelope=json.loads(p.read_bytes())
         validate_prediction_set(envelope["predictions"])
+        i=envelope["issue"];rows=envelope["predictions"]
+        if i["issue_id"]!=p.stem or i["issue_id"]!=digest([i["cohort_id"],i["release_sha256"],i["issue_time"]]):
+            raise ValueError("issue identity mismatch")
+        if i["status"]!="valid" or any(i[k]!=rows[0][k] for k in ("issue_id","issue_time","recorded_at","release_sha256","warmup")):
+            raise ValueError("issue/prediction consistency failure")
+        if "prediction_ids" in i and sorted(i["prediction_ids"])!=sorted(r["prediction_id"] for r in rows):
+            raise ValueError("prediction manifest mismatch")
         yield envelope

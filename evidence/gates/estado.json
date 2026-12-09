@@ -34,10 +34,10 @@
     },
     {
       "id": "M01",
-      "status": "DOING",
-      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48256564781",
-      "blocker": "Portable profile validated Intel and AMD; full integration CI and lock verification pending",
-      "note": "Numerical reproducibility still open: 48254455532 and 48254808361 failed cross-run archive smoke tolerance, no alert mismatches. Runtime experiment isolated."
+      "status": "PASS",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48258563626",
+      "blocker": null,
+      "note": "Portable CPU and exact transitive constraints in main; full CI passed."
     },
     {
       "id": "M02",
@@ -110,15 +110,16 @@
     },
     {
       "id": "D05",
-      "status": "DOING",
-      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48253896326",
-      "blocker": "16 unit tests pass; full parity and additional cases pending"
+      "status": "PASS",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48258563626",
+      "blocker": null,
+      "note": "Exact full raw A parity and contract tests; no prospective implication."
     },
     {
       "id": "D06",
       "status": "DOING",
-      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48254455554",
-      "blocker": "1/4 distinct issue cycles durably persisted; remaining three plus independent receipt audit, publication qualification. No forecasts yet."
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48259179997",
+      "blocker": "1 durable cycle audited; four distinct cycles and independent availability basis approval required"
     },
     {
       "id": "D07",
@@ -154,19 +155,19 @@
       "id": "B02",
       "status": "DOING",
       "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249010294",
-      "blocker": "Issue transaction primitive; sharding/recovery integration pending; 7 foundation tests passed"
+      "blocker": "Fail-closed capture, readback and serialized writer implemented; integration tests and live admission pending"
     },
     {
       "id": "B03",
-      "status": "TODO",
+      "status": "DOING",
       "evidence": null,
-      "blocker": null
+      "blocker": "Fail-closed capture, readback and serialized writer implemented; integration tests and live admission pending"
     },
     {
       "id": "B04",
-      "status": "TODO",
+      "status": "DOING",
       "evidence": null,
-      "blocker": null
+      "blocker": "Fail-closed capture, readback and serialized writer implemented; integration tests and live admission pending"
     },
     {
       "id": "B05",
@@ -177,14 +178,14 @@
     {
       "id": "B06",
       "status": "DOING",
-      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249302339",
-      "blocker": "Frozen episode grouping and score weights implemented; CI, historical parity, macro/micro and schema integration pending"
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48258563626",
+      "blocker": "Descriptive evaluator, frozen episodes and score, aggregate, CSV and 25 tests passed; full historical metric golden audit and real labels pending"
     },
     {
       "id": "B07",
       "status": "DOING",
-      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48249302339",
-      "blocker": "Frozen episode grouping and score weights implemented; CI, historical parity, macro/micro and schema integration pending"
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48258563626",
+      "blocker": "Descriptive evaluator, frozen episodes and score, aggregate, CSV and 25 tests passed; full historical metric golden audit and real labels pending"
     },
     {
       "id": "B08",
@@ -242,9 +243,9 @@
     },
     {
       "id": "O02",
-      "status": "TODO",
+      "status": "DOING",
       "evidence": null,
-      "blocker": null
+      "blocker": "Fail-closed capture, readback and serialized writer implemented; integration tests and live admission pending"
     },
     {
       "id": "O03",
