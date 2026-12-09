@@ -109,7 +109,7 @@ def observation_context(now,raws):
 
 def run(root,now,workflow,persist=True):
     root=Path(root)
-    if not re.fullmatch(r"https://github\\.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/[0-9]+",workflow):raise ValueError("workflow")
+    if not re.fullmatch(r"https://github\.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/[0-9]+",workflow):raise ValueError("workflow")
     preview,amounts,raws=frozen_preview(now)
     observations=observation_context(now,raws)
     recorded=datetime.now(timezone.utc)
@@ -124,7 +124,7 @@ def run(root,now,workflow,persist=True):
         receipts.append({"name":name,"path":str(path),**meta})
         if persist:atomic_append(root/path,raw)
     out={"schema_version":2,"origin":"EXPERIMENTAL_ROLLING_FORECAST","recorded_at":iso(recorded),"valid_start":iso(start),"amounts":amounts,"observations":observations,"frozen_preview":preview,"receipt_refs":receipts,"workflow_url":workflow,"code_sha":os.environ.get("GITHUB_SHA","local-test"),"scientific_status":"NO_GO","qualified_prospective":False}
-    if persist:atomic_append(root/"rolling"/shard/(digest(out)+".json"),canonical(out)+b"\\n")
+    if persist:atomic_append(root/"rolling"/shard/(digest(out)+".json"),canonical(out)+b"\n")
     print("ROLLING_FORECAST",json.dumps({"recorded_at":out["recorded_at"],"valid_start":out["valid_start"],"observations":{k:v for k,v in observations.items() if k!="hourly"},"amounts":amounts,"frozen_preview":preview},allow_nan=False),flush=True)
     return out
 
