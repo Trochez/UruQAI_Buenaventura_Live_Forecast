@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "release_id": "V8.8-F",
+  "archive": "docs/research/v8.8/Buenaventura_V88_Cierre_Tecnico_NO_GO.zip",
+  "archive_sha256": "fb07e99826d66830d28be12b70910c44329b86426f43bb6fd8722fd09c5a0b91",
+  "internal_manifest": "SHA256SUMS.txt",
+  "expected_internal_files": 254,
+  "python": "3.13.5",
+  "torch": "2.10.0",
+  "historical_rows": 20985,
+  "model_count": 17
+}

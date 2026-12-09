@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "port": "Buenaventura",
+  "lat": 3.9015815,
+  "lon": -77.03824,
+  "timezone": "America/Bogota",
+  "horizons": [
+    24,
+    48,
+    72
+  ],
+  "threshold_mm": {
+    "24": 80,
+    "48": 120,
+    "72": 160
+  },
+  "families": [
+    "hybrid",
+    "classical",
+    "lightgbm",
+    "lightgbm_pca",
+    "ablation"
+  ],
+  "warmup_issues": 112,
+  "issue_hours_utc": [
+    0,
+    6,
+    12,
+    18
+  ],
+  "state": "BLOCKED_SOURCE_CONTRACT"
+}

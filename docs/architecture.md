@@ -1,0 +1,2 @@
+# ADR-001 — zero-cost research platform
+Accepted design (implementation verification pending). Public personal GitHub repository, standard CPU Actions only, static Pages, data branch append-only, no paid service, no provider requests from browser. Stop capture if a provider or runner would incur charges. No G0–G7 bypass. V8.8-F and policies remain immutable; scientific/operational NO-GO unchanged. Original A only for parity, never for prospective history. External source rights, Pages setup, budget and usage remain to be checked. See plan for exact contracts.

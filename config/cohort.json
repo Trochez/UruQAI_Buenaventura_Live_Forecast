@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "cohort_id": "prospective-v88f-001",
+  "registration_status": "NOT_REGISTERED",
+  "scientific_status": "NO_GO",
+  "capture_enabled": false,
+  "reason": "Source parity, temporal qualification and publication rights not yet accepted",
+  "warmup_issues": 112,
+  "confirmatory_issues": 600,
+  "labels": [
+    "ERA5-Land",
+    "IMERG Early"
+  ],
+  "primary_proxy": "ERA5-Land"
+}

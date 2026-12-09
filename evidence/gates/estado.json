@@ -1,0 +1,304 @@
+{
+  "target": "GO_PUBLIC_RESEARCH_PLATFORM",
+  "status": "NOT_GO",
+  "tasks": [
+    {
+      "id": "A01",
+      "status": "DOING",
+      "evidence": null,
+      "blocker": "Rights and Drive inventory review pending"
+    },
+    {
+      "id": "A02",
+      "status": "PASS",
+      "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48247669211",
+      "blocker": null
+    },
+    {
+      "id": "A03",
+      "status": "DOING",
+      "evidence": null,
+      "blocker": "Audit CI pending; rights review pending"
+    },
+    {
+      "id": "A04",
+      "status": "DOING",
+      "evidence": null,
+      "blocker": "Manifest and ADR initialized; policy hash pending"
+    },
+    {
+      "id": "A05",
+      "status": "DOING",
+      "evidence": null,
+      "blocker": "Layout partial"
+    },
+    {
+      "id": "M01",
+      "status": "DOING",
+      "evidence": null,
+      "blocker": "Direct dependencies pinned; transitive lock and CI pending"
+    },
+    {
+      "id": "M02",
+      "status": "DOING",
+      "evidence": null,
+      "blocker": "Original inference CI pending"
+    },
+    {
+      "id": "M03",
+      "status": "DOING",
+      "evidence": null,
+      "blocker": "Original verification CI pending; academic audit pending"
+    },
+    {
+      "id": "M04",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "M05",
+      "status": "DOING",
+      "evidence": null,
+      "blocker": "Contract primitives only"
+    },
+    {
+      "id": "M06",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "M07",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "D01",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "D02",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "D03",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "D04",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "D05",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "D06",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "D07",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "D08",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "D09",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "D10",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "B01",
+      "status": "DOING",
+      "evidence": null,
+      "blocker": "Python primitives only; schemas and TS pending"
+    },
+    {
+      "id": "B02",
+      "status": "DOING",
+      "evidence": null,
+      "blocker": "Issue transaction primitive; sharding/recovery integration pending"
+    },
+    {
+      "id": "B03",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "B04",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "B05",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "B06",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "B07",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "B08",
+      "status": "DOING",
+      "evidence": null,
+      "blocker": "NOT_REGISTERED config only"
+    },
+    {
+      "id": "B09",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "F01",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "F02",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "F03",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "F04",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "F05",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "F06",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "O01",
+      "status": "DOING",
+      "evidence": null,
+      "blocker": "Initial CI, full security and lock pending"
+    },
+    {
+      "id": "O02",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "O03",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "O04",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "O05",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "Q01",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "Q02",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "Q03",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "Q04",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "Q05",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    },
+    {
+      "id": "Q06",
+      "status": "TODO",
+      "evidence": null,
+      "blocker": null
+    }
+  ],
+  "gates": {
+    "G0": "PENDING",
+    "G1": "PENDING",
+    "G2": "PENDING",
+    "G3": "PENDING",
+    "G4": "PENDING",
+    "G5": "PENDING",
+    "G6": "PENDING",
+    "G7": "PENDING"
+  }
+}
