@@ -5,11 +5,11 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: uruqai-data-writer
-  cancel-in-progress: false
 jobs:
   qualify:
+    concurrency:
+      group: uruqai-data-writer
+      cancel-in-progress: false
     if: github.repository == 'Trochez/UruQAI_Buenaventura_Live_Forecast' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -89,5 +89,4 @@ jobs:
       pages: write
       id-token: write
     uses: ./.github/workflows/deploy.yml
-    with:
-      data_commit: ${{ needs.qualify.outputs.data_commit }}
+    # Build from the latest data tip; explicit historical rollback remains manual.

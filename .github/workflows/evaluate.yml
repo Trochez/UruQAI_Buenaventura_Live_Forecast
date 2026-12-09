@@ -8,11 +8,11 @@ on:
     paths: ['backend/rolling_evaluation.py','backend/ingestion/label_writer.py','.github/workflows/evaluate.yml']
 permissions:
   contents: read
-concurrency:
-  group: uruqai-data-writer
-  cancel-in-progress: false
 jobs:
   evaluate:
+    concurrency:
+      group: uruqai-data-writer
+      cancel-in-progress: false
     if: github.repository == 'Trochez/UruQAI_Buenaventura_Live_Forecast' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -74,5 +74,4 @@ jobs:
       pages: write
       id-token: write
     uses: ./.github/workflows/deploy.yml
-    with:
-      data_commit: ${{ needs.evaluate.outputs.data_commit }}
+    # Build from the latest data tip; explicit historical rollback remains manual.
