@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "historical_parity": true,
+  "grid": [
+    3.9,
+    -77
+  ],
+  "product": "reanalysis-era5-land-timeseries",
+  "variable": "tp",
+  "unit": "m",
+  "aggregation": "deaccumulated_hourly",
+  "timestamp_convention": "end",
+  "historical_rows": 4197,
+  "historical_labels_disagree": 0,
+  "max_error_mm": 0.000003190916800122068,
+  "evidence": "https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48263666526",
+  "license": "CC BY 4.0",
+  "source_url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land?tab=analysis_ready_data",
+  "latency_days": 5
+}
