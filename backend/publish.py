@@ -23,6 +23,23 @@ WINDOWS=(7,30,90,180,365,"all")
 SOURCES=("ERA5-Land","IMERG Early")
 HISTORICAL={"cohort":"A","reference":"LightGBM V8.3","alternative":"ATQCE V8.5","source":"ERA5-Land","issues_per_horizon":700,"predictions_per_model":2100,"refit":False,"rows":[{"metric":"precision","reference":.3611,"alternative":.5469},{"metric":"recall_issue","reference":.0683,"alternative":.1222},{"metric":"recall_episode","reference":.1722,"alternative":.3643},{"metric":"AP","reference":.1679,"alternative":.2639},{"metric":"Brier","reference":.0817,"alternative":.077},{"metric":"fp","reference":15,"alternative":20},{"metric":"tp","reference":15,"alternative":25},{"metric":"score","reference":.3887,"alternative":.491}],"evidence":REPO+"/blob/main/PLAN_URUQAI_LIVE_FORECAST_V1.md"}
 
+def accumulated_comparison(replay,history):
+    """Pure aggregation shared by live publication and isolated replay verification.
+    Admission of real prospective records remains the responsibility of rolling_evaluate.
+    """
+    pooled=[];by_version=[]
+    for h in HORIZONS:
+        for model in ("lightgbm","hybrid"):
+            a=[(i["issue_time"],p["p"],p["alert"],p["event"]) for i in replay["issues"] for p in i["predictions"] if p["model"]==model and p["horizon"]==h]
+            actual=[p for p in history if p["source"]=="ERA5-Land" and p["canonical"] and p["model"]==model and p["horizon"]==h and p["event"] is not None]
+            b=[(p["issue_time"],p["p"],p["alert"],p["event"]) for p in actual]
+            if {x[0] for x in a}&{x[0] for x in b}:raise ValueError("replay/live overlap")
+            pooled.append({"model":model,"horizon":h,"n_historical":len(a),"n_new":len(b),"n_warmup_historical":sum(p["warmup"] for i in replay["issues"] for p in i["predictions"] if p["model"]==model and p["horizon"]==h),"n_warmup_new":sum(p["warmup"] for p in actual),**episode_metrics(a+b)})
+            for version in sorted({p["release_sha256"] for p in actual}):
+                sample=[(p["issue_time"],p["p"],p["alert"],p["event"]) for p in actual if p["release_sha256"]==version]
+                by_version.append({"model":model,"horizon":h,"version":version,"n_warmup_new":sum(p["warmup"] for p in actual if p["release_sha256"]==version),**episode_metrics(sample)})
+    return pooled,by_version
+
 def build(root,out,data_commit,as_of,config=None):
     root=Path(root);out=Path(out)
     if not re.fullmatch(r"[a-f0-9]{40}",data_commit):raise ValueError("data commit SHA required")
@@ -80,17 +97,7 @@ def build(root,out,data_commit,as_of,config=None):
     rolling_summary["history_path"]=rolling_history
     # Separate descriptive pooled comparison: original A refit replay plus actual
     # published ERA5 outcomes; never a scientific independent performance claim.
-    pooled=[];by_version=[]
-    for h in HORIZONS:
-        for model in ("lightgbm","hybrid"):
-            a=[(i["issue_time"],p["p"],p["alert"],p["event"]) for i in replay["issues"] for p in i["predictions"] if p["model"]==model and p["horizon"]==h]
-            actual=[p for p in rolling_result["history"] if p["source"]=="ERA5-Land" and p["canonical"] and p["model"]==model and p["horizon"]==h and p["event"] is not None]
-            b=[(p["issue_time"],p["p"],p["alert"],p["event"]) for p in actual]
-            if {x[0] for x in a}&{x[0] for x in b}:raise ValueError("replay/live overlap")
-            pooled.append({"model":model,"horizon":h,"n_historical":len(a),"n_new":len(b),"n_warmup_historical":sum(p["warmup"] for i in replay["issues"] for p in i["predictions"] if p["model"]==model and p["horizon"]==h),"n_warmup_new":sum(p["warmup"] for p in actual),**episode_metrics(a+b)})
-            for version in sorted({p["release_sha256"] for p in actual}):
-                sample=[(p["issue_time"],p["p"],p["alert"],p["event"]) for p in actual if p["release_sha256"]==version]
-                by_version.append({"model":model,"horizon":h,"version":version,"n_warmup_new":sum(p["warmup"] for p in actual if p["release_sha256"]==version),**episode_metrics(sample)})
+    pooled,by_version=accumulated_comparison(replay,rolling_result['history'])
     rolling_summary["pooled_descriptive"]=pooled
     rolling_summary["by_version"]=by_version
     metrics_path=put("metrics.json",{"lifecycle":model_decision(root,as_of),"rolling":rolling_summary,"historical":HISTORICAL,"historical_replay":replay_path,"prospective":metrics,"scientific_status":"NO_GO","registration_status":"NOT_REGISTERED"})
