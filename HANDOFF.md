@@ -1,9 +1,12 @@
-# Current implementation handoff — 2026-12-09
+# Current handoff / Estado vigente — 2026-12-09 (Colombia)
 
-PRs #1–#6 merged; main at 9be8c6ebaf19be4fc836360e7e47ef8771f5a8f0 at this increment. The 16 original Git blobs have been preserved byte-for-byte. All frozen parity CI passed after portable CPU profile. 32 unit tests before dashboard, snapshot test and both 360/1440 browser tests passed. Data branch has one audited distinct source qualification cycle, no live forecasts.
+English | Español
 
-**Do not certify GO.** First Pages build succeeded; deploy API returned 404 (run 48261737171), requires owner Settings > Pages > GitHub Actions. ERA5 target diagnostic branch implementation/era5-target-parity-v1 commit 287df4d3e30119859de0e6fc3b119bf3e9d40815 got HTTP 401 because CDS_API_KEY not configured (run 48261668237). Owner should accept free CDS dataset terms, add repo Actions secret named CDS_API_KEY, rerun diagnostic. Do not expose key or attempt paid access; exact target equivalence against 4,197 A sums required, not historical A as prospective.
+- **Technical 4/4 PASS; strict live 2/4 at the dated audit; scientific NO_GO / NOT_REGISTERED.** PR #23 merged, all post-merge jobs PASS. See [English manual](README.md) for architecture, schedules, replication, deployment, limits and evidence.
+- **4/4 técnico PASS; 2/4 prospectivo estricto al corte; NO_GO / NOT_REGISTERED científico.** PR #23 integrada, jobs posteriores PASS. Ver [manual español](README.es.md) para arquitectura, horarios, réplica, despliegue, límites y evidencia.
 
-Operational increment implements explicit deployment after immutable data commits, daily descriptive evaluation, pinned data commit and ancestor-only rollback. Continue genuine work on label writer, source qualification (4 cycles), capture admission, quality and security, schema generation and public E2E. Keep capture disabled until G2 accepted. Natural 72h outcome + label latency required; no backdating, no synthetic live rows, no scientific GO, no paid resources.
+[Functional result](https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48443732300) / [Resultado funcional](https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/pull/23#issuecomment-7571289491): 610 archived issues, 1830 verified labels, 3660 pairs; real updates and safe REJECTED decision; no live writes / 610 emisiones archivadas, 1830 etiquetas, 3660 pares; actualizaciones reales y rechazo seguro, sin escritura en vivo.
 
-State: evidence/gates/estado.json. Preserve originals and data, use normal PR, no force push. No duplicate jobs.
+[Live audit / Auditoría en vivo](https://github.com/Trochez/UruQAI_Buenaventura_Live_Forecast/actions/runs/48445381136): 6 attempts, 3 distinct issues, 0 closed live labels, original champion / 6 intentos, 3 emisiones distintas, 0 etiquetas cerradas, campeón original. Pending: genuine labels, accepted refit and shadow, source/rights qualification and independent registration. No backdating, no fake rows, no gate weakening, no duplicate jobs. / Pendiente: etiquetas reales, reajuste aceptado y sombra, calificación de fuentes/derechos y registro independiente. Sin retrofechar, fabricar, debilitar controles ni duplicar jobs.
+
+Historical plan and evidence / Plan y evidencia histórica: [PLAN](PLAN_URUQAI_LIVE_FORECAST_V1.md), [gates](evidence/gates/estado.json). Do not interpret old status notes as current / No interpretar notas antiguas como estado actual.
