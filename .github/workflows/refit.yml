@@ -31,12 +31,12 @@ jobs:
         id: ready
         run: |
           python - <<'PY'
-          from backend.refit_dataset import collect,partition
+          from backend.refit_dataset import collect,next_partition
           from backend.contracts import iso
           from datetime import datetime,timezone
           import os
           samples=collect('.refit-data',iso(datetime.now(timezone.utc)))
-          a,b=partition(samples)
+          a,b=next_partition('.refit-data',samples)
           print('COMPLETE_NEW_ISSUES',len(samples),'TRAIN',len(a),'VALIDATION',len(b))
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('ready='+('true' if a else 'false')+'\n')
           PY
