@@ -42,15 +42,42 @@ def collect(root,as_of):
         samples.append({"issue_time":t,"forecast_id":digest(o),"recorded_at":o["recorded_at"],"labels":ls,"label_ids":[label_id(x) for x in ls],"inputs":inputs})
     return samples
 
-def partition(samples,min_train=240,min_validation=120):
+def partition(samples,min_train=240,min_validation=120,*,after=None):
     samples=sorted(samples,key=lambda x:utc(x["issue_time"]))
     if len({x["issue_time"] for x in samples})!=len(samples):raise ValueError("duplicate nominal issue")
     if len(samples)<min_train+min_validation:return [],[]
-    n=max(min_validation,len(samples)//4);val=samples[-n:];boundary=utc(val[0]["issue_time"])
-    train=[x for x in samples[:-n] if utc(x["issue_time"])+timedelta(hours=72)<=boundary and all(utc(l["available_at"])<=boundary for l in x["labels"])]
+    fresh=[x for x in samples if after is None or utc(x["issue_time"])>utc(after)]
+    if len(fresh)<min_validation:return [],[]
+    n=max(min_validation,len(fresh)//4 if after is not None else len(samples)//4)
+    val=fresh[-n:];boundary=utc(val[0]["issue_time"])
+    train=[x for x in samples if utc(x["issue_time"])<boundary and utc(x["issue_time"])+timedelta(hours=72)<=boundary and all(utc(l["available_at"])<=boundary for l in x["labels"])]
     if len(train)<min_train:return [],[]
     for h in HORIZONS:
         for data,minimum in ((train,20),(val,10)):
             ys=[next(l["y"] for l in x["labels"] if l["horizon"]==h) for x in data]
             if min(sum(ys),len(ys)-sum(ys))<minimum:return [],[]
+        # Same contiguous six-hour event definition as the final evaluation gate.
+        from .metrics import episode_metrics
+        rows=[(x['issue_time'],0.,False,bool(next(l['y'] for l in x['labels'] if l['horizon']==h))) for x in val]
+        if episode_metrics(rows)['n_episodes']<10:return [],[]
     return train,val
+
+
+def last_validation_end(root):
+    """Never use an evaluated/attempted validation window again as held-out evidence.
+    Older reports lacked interval metadata; their actual evaluation time is a conservative bound.
+    """
+    ends=[]
+    for p in Path(root).glob("refit_reports/*.json"):
+        report=json.loads(p.read_bytes())
+        if p.stem!=digest(report):raise ValueError("refit report integrity")
+        if not report.get("validation_new"):continue
+        end=report.get("validation_end") or report.get("as_of")
+        if not end:raise ValueError("missing prior validation boundary")
+        if utc(end)>utc(report["as_of"]):raise ValueError("validation boundary after report cutoff")
+        if report.get("validation_start") and utc(report["validation_start"])>utc(end):raise ValueError("validation interval order")
+        ends.append(end)
+    return max(ends,key=utc) if ends else None
+
+def next_partition(root,samples):
+    return partition(samples,after=last_validation_end(root))
