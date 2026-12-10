@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "method": "CONSERVATIVE_ORIGINAL_WEIGHT_UPDATE_V1",
+  "development_shards": [
+    "2026-07",
+    "2026-08",
+    "2026-09"
+  ],
+  "development_end_exclusive": "2026-10-01T00:00:00Z",
+  "fold_starts": [
+    "2026-08-01T00:00:00Z",
+    "2026-09-01T00:00:00Z"
+  ],
+  "assumed_delay_days": 5,
+  "embargo_hours": 72,
+  "strengths": [
+    {
+      "name": "tiny",
+      "leaf_decay": 0.999,
+      "learning_rate": 0.00005,
+      "steps": 1
+    },
+    {
+      "name": "small",
+      "leaf_decay": 0.995,
+      "learning_rate": 0.0001,
+      "steps": 2
+    },
+    {
+      "name": "moderate",
+      "leaf_decay": 0.98,
+      "learning_rate": 0.0003,
+      "steps": 4
+    },
+    {
+      "name": "bounded",
+      "leaf_decay": 0.95,
+      "learning_rate": 0.001,
+      "steps": 8
+    }
+  ],
+  "max_probability_delta": 0.03,
+  "minimum_pairs": 120,
+  "minimum_positives": 10,
+  "minimum_episodes": 10,
+  "prior_run": 48380609584,
+  "holdout_forbidden": [
+    "2026-10",
+    "2026-11"
+  ],
+  "promotion_allowed": false
+}
