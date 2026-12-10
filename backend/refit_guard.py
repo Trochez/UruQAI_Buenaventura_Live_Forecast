@@ -6,6 +6,7 @@ from .archive import ROOT,CONFIG,verified_release
 from .contracts import canonical,digest,iso
 from .runtime_profile import PORTABLE_ENV
 from .refit_dataset import collect,partition
+from .brier_updates import METHOD
 from .ingestion.qualify import atomic_append
 
 def run(root,as_of):
@@ -19,14 +20,14 @@ def run(root,as_of):
     dataset_sha=digest([train,val])
     for path in Path(root).glob('refit_reports/*.json'):
         prior=json.loads(path.read_bytes())
-        if prior.get('dataset_sha256')==dataset_sha and prior.get('archive_sha256')==CONFIG['archive_sha256']:
+        if prior.get('dataset_sha256')==dataset_sha and prior.get('archive_sha256')==CONFIG['archive_sha256'] and prior.get('method')==METHOD:
             print('REFIT_ALREADY_EVALUATED',dataset_sha,prior['status']);return prior
     # A replay is for retention; never counted as independent performance.
     with tempfile.TemporaryDirectory(prefix="uruqai-refit-") as tmp:
         p=Path(tmp);verified_release(p/"verified");release=p/"verified/release"
         inp=p/"new_samples.json";inp.write_bytes(canonical({"train":train,"validation":val}))
         out=p/"candidate";out.mkdir()
-        subprocess.run([sys.executable,str(ROOT/"backend/refit_original_worker.py"),str(release),str(inp),str(out)],cwd=release,env={**os.environ,**PORTABLE_ENV},check=True,timeout=2400)
+        subprocess.run([sys.executable,str(ROOT/"backend/refit_brier_worker.py"),str(release),str(inp),str(out)],cwd=release,env={**os.environ,**PORTABLE_ENV},check=True,timeout=2400)
         report=json.loads((out/"report.json").read_bytes())
         report.update({"as_of":as_of,"ready_at":iso(datetime.now(timezone.utc)),"archive_sha256":CONFIG["archive_sha256"],"dataset_sha256":dataset_sha,"promotion":False,"code_sha":os.environ.get("GITHUB_SHA","local")})
         artifact=out/"models.joblib"
