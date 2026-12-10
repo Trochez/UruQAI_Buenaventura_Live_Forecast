@@ -187,11 +187,18 @@ def latest(root,as_of):
     history=records(root,as_of)
     return history[-1] if history else None
 
+def due(root,now):
+    target=now.replace(hour=now.hour//6*6,minute=0,second=0,microsecond=0)+timedelta(hours=6)
+    return not any(utc(o['valid_start'])==target for o in records(root,iso(now)))
+
 def main():
     p=argparse.ArgumentParser();p.add_argument("--data-dir",required=True);p.add_argument("--probe",action="store_true");a=p.parse_args()
     if os.environ.get("GITHUB_ACTIONS")!="true" or os.environ.get("GITHUB_REPOSITORY")!="Trochez/UruQAI_Buenaventura_Live_Forecast":raise ValueError("repository actions only")
     if not a.probe and os.environ.get("GITHUB_REF")!="refs/heads/main":raise ValueError("main writer only")
     root=Path(a.data_dir)
     if sum(p.stat().st_size for p in root.rglob("*") if p.is_file() and ".git" not in p.relative_to(root).parts)>500_000_000:raise ValueError("data size guard")
-    run(root,datetime.now(timezone.utc),REPO+"/actions/runs/"+os.environ["GITHUB_RUN_ID"],not a.probe)
+    now=datetime.now(timezone.utc)
+    if not a.probe and not due(root,now):
+        print("ROLLING_ALREADY_CAPTURED_NEXT_ISSUE",iso(now),flush=True);return
+    run(root,now,REPO+"/actions/runs/"+os.environ["GITHUB_RUN_ID"],not a.probe)
 if __name__=="__main__":main()
