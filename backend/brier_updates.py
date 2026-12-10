@@ -3,7 +3,6 @@ No added trees, no new model families, no calibration/threshold changes.
 Training-only acceptance uses original inference policy, A replay and new train rows.
 """
 import copy
-import numpy as np
 from .contracts import iso
 from .metrics import episode_metrics
 
@@ -25,6 +24,7 @@ def brier_direction(p,y,slope,w):
     return 2*w*(p-y)*p*(1-p)*slope
 
 def update(champion,policy,B,X,targets,n_a,strength):
+    import numpy as np
     import torch
     candidate=copy.deepcopy(champion);audit=[]
     for h,y in targets.items():
@@ -83,6 +83,7 @@ def select(engine,champion,policy,ta,ba,xa,ya,tt,bt,xt,yt):
     Retention A is in-sample; train chronology is a diagnostic, never independent.
     Exact frozen policy applied; keep all original A true-alert timestamps.
     """
+    import numpy as np
     n=len(ta);targets={h:np.concatenate([ya[h],yt[h]]) for h in ya}
     B={h:np.vstack([ba[h],bt[h]]) for h in ya};X={h:np.vstack([xa[h],xt[h]]) for h in ya}
     oa=engine.predict(champion,policy,ta,ba,xa);ot=engine.predict(champion,policy,tt,bt,xt)
