@@ -1,0 +1,13 @@
+name: UruQAI external recovery signal
+on:
+  push:
+    branches: ['ops/forecast-heartbeat']
+    paths: ['ops/heartbeat.json']
+permissions: {}
+jobs:
+  signal:
+    if: github.repository == 'Trochez/UruQAI_Buenaventura_Live_Forecast' && github.ref == 'refs/heads/ops/forecast-heartbeat'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - run: echo 'External signal received; no branch content, artifacts or credentials consumed.'

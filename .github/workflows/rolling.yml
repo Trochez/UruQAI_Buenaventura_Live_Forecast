@@ -1,5 +1,6 @@
 name: Updated accumulated-context forecast
 on:
+  workflow_call:
   workflow_dispatch:
   schedule:
     - cron: '12 * * * *'
