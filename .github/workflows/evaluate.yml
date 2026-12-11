@@ -90,4 +90,6 @@ jobs:
       pages: write
       id-token: write
     uses: ./.github/workflows/deploy.yml
+    with:
+      artifact_name: github-pages-evaluation
     # Build from the latest data tip; explicit historical rollback remains manual.
