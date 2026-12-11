@@ -93,6 +93,7 @@ Cron en UTC; Colombia UTC−5. GitHub cron puede retrasarse u omitir ciclos. El 
 | Real source qualification | :37 UTC 00/01/02, 06/07/08, 12/13/14, 18/19/20 | Flujo de calificación, no pronósticos rolling adicionales. |
 | Deploy validated public dashboard | 04:15 diario, cambios código/datos o manual | 23:15 día anterior; publica snapshot validado. |
 | Real 4-of-4 acceptance audit | 05:25 diario | 00:25; auditoría de solo lectura y artefacto de informe. |
+| Independent recovery | Supervisión externa horaria, solo cuando sea necesario | Rama de señal separada activa workflow confiable main; ver [guía de recuperación](docs/independent-recovery.md). Independiente de cron GitHub, no garantiza disponibilidad de runners. |
 
 La etiqueta es elegible al cerrar todo el horizonte y transcurrir la latencia del proveedor (ERA5-Land 5 días; IMERG Early 5 horas, la disponibilidad real puede tardar más). ERA5 se puede revisar después de 90 días; conservar revisiones y usar la versión correspondiente al corte. La primera predicción registrada por emisión nominal es canónica para evaluación; los reintentos son visibles pero no sobreponderan un evento. A histórico más resultados en vivo es **descriptivo**, no una prueba independiente.
 

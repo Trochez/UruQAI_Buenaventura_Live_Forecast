@@ -60,6 +60,8 @@ def audit(root,as_of,public=None,glossary_verified=False):
     last=attempts[-1] if attempts else None
     target=utc(as_of).replace(hour=utc(as_of).hour//6*6,minute=0,second=0,microsecond=0)+timedelta(hours=6)
     cadence={"latest_issue":last["valid_start"] if last else None,"latest_recorded_at":last["recorded_at"] if last else None,"next_nominal_issue":iso(target),"next_captured":iso(target) in first,"distinct_issues":len(first),"attempts":len(attempts)}
+    from .recovery import cadence as recent_cadence
+    cadence["last_four_nominal_slots"]=recent_cadence(root,utc(as_of))
     primary=next(s for s in r["sources"] if s["source"]=="ERA5-Land")
     published_ok=False;accum=False;public_commit=None;public_error=None
     if public is not None:

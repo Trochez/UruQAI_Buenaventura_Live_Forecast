@@ -93,6 +93,7 @@ All schedules below are UTC; Colombia is UTC−5. GitHub cron is best effort and
 | Real source qualification | :37 at UTC 00/01/02, 06/07/08, 12/13/14, 18/19/20 | Qualification stream, not additional rolling forecasts. |
 | Deploy validated public dashboard | 04:15 daily, code/data triggers or dispatch | 23:15 previous local day; publish latest validated snapshot. |
 | Real 4-of-4 acceptance audit | 05:25 daily | 00:25; read-only audit and report artifact. |
+| Independent recovery | External hourly supervision, only when needed | Separate heartbeat branch triggers a trusted main workflow; see [recovery runbook](docs/independent-recovery.md). Independent of GitHub cron, not a guarantee of runner availability. |
 
 A label is eligible only after the full horizon closes plus provider delay (ERA5-Land 5 days; IMERG Early 5 hours, actual availability may be later). ERA5 may be revised after 90 days; preserve revisions and use the applicable as-of version. The earliest recorded forecast per nominal issue is canonical for evaluation; retries remain visible but do not overweight an event. Historical replay plus live outcomes is **descriptive**, not an independent test.
 
